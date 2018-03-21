@@ -20,7 +20,7 @@ some basic Messages are subscribed and accordingly displayed
 
 It connects to a running Gateway-Application on localhost. The GUI-Version (TWS) is addressed with »./console.rb tws«
 
-IB-Ruby is accessed through »C«:
+The IB::Connection-Object is accessed through »C«:
 
 ```
 C.send_message :RequestContractDetails, contract: Stock.new( symbol: 'TAP')
