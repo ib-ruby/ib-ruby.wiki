@@ -5,7 +5,7 @@ To experiment with the API, a preconfigurated interactive irb-console is provide
 
 
 ```
-> ---------------------------------------------
+---------------------------------------------
 Namespace is IB ! 
 ---------------------------------------------
 06:44:03.998 Connected to server, version: 137,
