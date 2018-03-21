@@ -1,4 +1,4 @@
 Welcome to the ib-ruby wiki!
 
-* [Rails Setup](https://github.com/ib-ruby/ib-ruby/wiki/Rails-Setup)
+* [Console](https://github.com/ib-ruby/ib-ruby/wiki/Console)
 * [DB back testing](https://github.com/ib-ruby/ib-ruby/wiki/DB-back-testing)
