@@ -2,7 +2,7 @@ Interactive Brokers offers more than 60 ordertypes to its clients.
 
 There might be a reason for each and everyone. It' s virtually impossible to know all of them, and even for less common, but very usefull ordertypes, one must think carefully, which attributes are required.
 
-IB-Ruby offers Ordertypes to simplify the ordering process
+IB-Ruby offers Order-Prototypes to simplify the ordering process
 
 ## Commandline autocomplete
 For every OrderPrototye, a handy command line autocomplete mechanism is provided.
