@@ -2,10 +2,33 @@ Interactive Brokers offers more than 60 ordertypes to its clients.
 
 There might be a reason for each and everyone. It' s virtually impossible to know all of them, and even for less common, but very usefull ordertypes, one must think carefully, which attributes are required.
 
-IB-Ruby offers Order-Prototypes to simplify the ordering process
+IB-Ruby offers Order-Prototypes to simplify the ordering process.
+
+## List of Prototypes
+ * Market,  MarketIfTouched, MarketOnClose, MarketOnOpen, AtAuction
+ * Limit,  Discretionary, Sweep2Fill, LimitIfTouched, LimitOnClose, LimitOnOpen
+ * SimpleStop, StopLimit, StopProtected, TrailingStop, TrailingStopLimit
+ * ForexLimit
+ * Volatility
+ * Combo
+ * Pegged2Primary, Pegged2Market, Pegged2Stock, Pegged2Benchmark 
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
 
 ## Commandline autocomplete
-For every OrderPrototye, a handy command line autocomplete mechanism is provided.
+For every OrderPrototpye, a handy command line autocomplete mechanism is provided.
 
 ```
  > o = Limit.order
