@@ -13,20 +13,6 @@ IB-Ruby offers Order-Prototypes to simplify the ordering process.
  * Combo
  * Pegged2Primary, Pegged2Market, Pegged2Stock, Pegged2Benchmark 
 
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
 ## Commandline autocomplete
 For every OrderPrototpye, a handy command line autocomplete mechanism is provided.
 
@@ -67,6 +53,11 @@ I, [2018-03-22T09:00:50.168223 #1501]  INFO -- : TWS Error 436: You must specify
 09:03:23.601 Got message 3 (IB::Messages::Incoming::OrderStatus)
 I, [2018-03-22T09:03:23.601694 #1501]  INFO -- : <OrderStatus: <OrderState: Submitted #13/1114784592 from 2000 filled 0.0/100.0 at 0.0/0.0 why_held >>
 ```
+## Examples
+In the example-section Order-Prototypes are used to demonstrate the placement-processs
 
-
-```
+* place_order
+* place_combo_order
+* place_butterfly_order
+* place_bracket_order
+ 
