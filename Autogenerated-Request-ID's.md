@@ -21,7 +21,11 @@ I, [2018-03-22T06:26:53.248262 #1969]  INFO -- : <Stock: AAPL USD>
 06:26:53.248 Got message 52 (IB::Messages::Incoming::ContractDataEnd)
 I, [2018-03-22T06:26:53.248435 #1969]  INFO -- : <ContractDataEnd: request_id 456 >
 ```
-
+## Examples using this feature
+* contract_details
+* historic_data
+* option_data
+* volatility_research
 ## List of Messages supporting this feature
 
  :RequestAccountSummary
