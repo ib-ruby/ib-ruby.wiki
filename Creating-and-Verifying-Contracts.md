@@ -29,9 +29,9 @@ I, [2018-03-27T20:36:06.716575 #26888]  INFO -- : <ContractDataEnd: request_id 4
 ```
 Verify uses defaults defined  in »contract_config«-file and sends a :RequestContractData-Message to the TWS and updates the defined contract. 
 
-**it returns the number of detected contracts in the IB-Database**
+**Contract#verify returns the number of detected contracts in the IB-Database**
 
-If multiple Contracts are found in the IB-Database, they are stored in IB::Connection.current.recieved[:ContractData] **and** are provided as block by Contract#verify, too:
+If multiple Contracts are found in the IB-Database, they are stored in _IB::Connection.current.recieved[:ContractData]_ **and** are provided as block:
 ```ruby
 > f =  Future.new symbol: 'DAX', expiry: 201806, exchange: 'DTB', currency: 'EUR'
  => #<IB::Future:0x00000000024d4020 @attributes={:symbol=>"DAX", :expiry=>"201806", :exchange=>"DTB", :currency=>"EUR", :created_at=>2018-03-27 20:48:34 +0000, :con_id=>0, :right=>"", :include_expired=>false, :sec_type=>"FUT"}> 
