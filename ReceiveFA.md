@@ -1,0 +1,22 @@
+After sending 
+```ruby
+> C.send_message :RequestFA, fa_data_type: 3
+```
+in the console (cd bin && ./console) an IB::Message::Incomming::ReceiveFA message-object is received, which lists the managed accounts and their alias-names  (see example/fa_accounts).
+```ruby
+> zz = C.received[:ReceiveFA].first
+> zz.to_human
+ => "<ReceiveFA: type 3, xml {:ListOfAccountAliases=>{:AccountAlias=>[{:account=>\"DF167347\", :alias=>\"DF167347\"}, {:account=>\"DU167348\", :alias=>\"DU167348\"}, {:account=>\"DU167349\", :alias=>\"DU167349\"}]}} >" 
+```
+Upon receiving the message, Account-Objects are initialized
+```ruby
+> zz.accounts.map &:class
+ => [IB::Account, IB::Account, IB::Account]
+```
+Its easy to extract informations 
+```ruby
+> zz.accounts.print_type
+ => ["demo_advisor", "demo_user", "demo_user"]
+> zz.accounts.alias
+ => ["DF167347", "DU167348", "DU167349"] 
+```
