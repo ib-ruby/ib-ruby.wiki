@@ -45,7 +45,7 @@ Multiple Contracts are stored in _IB::Connection.current.received[:ContractData]
  => [25, 5] 
 ``` 
 
-If the [Gateway] is used, advisor.contracts can be used to store returned contracts
+If the [Gateway](https://github.com/ib-ruby/ib-ruby/wiki/Gateway) is used, advisor.contracts can be used to store returned contracts
 
 
 
