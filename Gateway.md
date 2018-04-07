@@ -23,6 +23,9 @@ Connection established on Port  4002, client_id 3000 used
 ---------------------------------------------
 > G.active_accounts.account
  => ["DU167348", "DU167349"] 
+> G.advisor.to_human
+ => "<Account: account: DF167347 connected: true created_at: 2018-04-07 17:10:44 +0000>" 
+
 ```
 Contracts, Account- and Portfolio-Values are fetched automatically and assigned to the account-objects
 ```ruby
