@@ -45,7 +45,7 @@ Multiple Contracts are stored in _IB::Connection.current.received[:ContractData]
  => [25, 5] 
 ``` 
 
-If the [Gateway](https://github.com/ib-ruby/ib-ruby/wiki/Gateway) is used, advisor.contracts can be used to store returned contracts. The array is thread-safe, which is required due to the asynchronous behavior of the tws-server.
+If the [Gateway](https://github.com/ib-ruby/ib-ruby/wiki/Gateway) is used, the _received_-Array is absent. Instead advisor.contracts can be used to store returned contracts. The array is thread-safe, which is required due to the asynchronous behavior of the tws-server.
 
 ```
 > ge = Option.new symbol: 'GE', strike: 15, expiry: 201901
