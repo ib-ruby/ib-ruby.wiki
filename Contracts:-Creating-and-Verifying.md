@@ -10,9 +10,9 @@ Contracts are defined by several attributes, depending on the security-type and 
 Default values are defined in 
 > (ib-ruby-root)/contract_config.yml
 
-One can never be sure, whether the IB-database has changed, leading in a trade in an unexpected asset.
+One can never be sure, if provided attributes are still valid, either because the IB-database changed or the asset simply changed trading-places or trading-requirements, leading in a trade in an unexpected asset or other unintended behaviour.
 
-To ease the process of verification of given contract-attributes,  IB-Ruby provides a handy »verify« method.
+To ease the process of verification of given contract-attributes, a handy »verify« method is provided.
 ```ruby
 > c = Stock.new symbol: "GE"
  => #<IB::Stock:0x00007fbb5c0d0b00 @attributes={:symbol=>"GE", :created_at=>2018-03-27 20:35:58 +0000, :con_id=>0, :right=>"", :exchange=>"SMART", :include_expired=>false, :sec_type=>"STK", :currency=>"USD"}> 
@@ -27,11 +27,11 @@ I, [2018-03-27T20:36:06.716575 #26888]  INFO -- : <ContractDataEnd: request_id 4
 > c.con_id
  => 7516 
 ```
-Verify uses defaults defined  in »contract_config«-file and sends a :RequestContractData-Message to the TWS and updates the defined contract. 
+Verify uses defaults defined  in the »contract_config«-file and sends a :RequestContractData-Message and updates the defined contract in place. 
 
-**Contract#verify returns the number of detected contracts in the IB-Database**
+**Contract#verify returns the number of detected contracts in the IB-Database and modifies the contract-object**
 
-If multiple Contracts are found in the IB-Database, they are stored in _IB::Connection.current.recieved[:ContractData]_ **and** are provided as block:
+If multiple Contracts are found in the IB-Database, they are stored in _IB::Connection.current.recieved[:ContractData]_  (if recieved is active) **and** are provided in an optional block:
 ```ruby
 > f =  Future.new symbol: 'DAX', expiry: 201806, exchange: 'DTB', currency: 'EUR'
  => #<IB::Future:0x00000000024d4020 @attributes={:symbol=>"DAX", :expiry=>"201806", :exchange=>"DTB", :currency=>"EUR", :created_at=>2018-03-27 20:48:34 +0000, :con_id=>0, :right=>"", :include_expired=>false, :sec_type=>"FUT"}> 
