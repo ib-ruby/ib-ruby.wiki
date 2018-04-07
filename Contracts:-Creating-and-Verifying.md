@@ -45,5 +45,16 @@ Multiple Contracts are stored in _IB::Connection.current.received[:ContractData]
  => [25, 5] 
 ``` 
 
+If the [Gateway] is used, advisor.contracts can be used to store returned contracts
+
+
+
+```
+> ge = Option.new symbol: 'GE', strike: 15, expiry: 201901
+> ge.verify{|y| G.advisor.contracts << y }
+ => 2 
+> G.advisor.contracts.to_human
+ => ["<Option: GE 2019-01-18 call 15.0 SMART USD>", "<Option: GE 2019-01-18 put 15.0 SMART USD>"] 
+```
 
 
