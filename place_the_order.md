@@ -35,7 +35,7 @@ Now we can easily place our order.
 For example place a limit order 5 % below the actual value:
 
 ```ruby
- the_quantity: 223
+ the_quantity = 223
  the_order_id = place_the_order( contract: IB::Stock.new( symbol: 'TAP') ) do | the_market_price |
 	                         the_order_price =  the_market_price - ( the_market_price * 0.05 ) 
                                  # the limit-order is returned to our helper-method
