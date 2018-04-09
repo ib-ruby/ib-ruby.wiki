@@ -1,0 +1,48 @@
+A comprehensive approach to systematically place an order.
+
+Very often, we want to place an order in some relation to the market-price. 
+We need a helper-method, that eases the process of requesting the market-data-feed, obtaining some values and canceling the feed accordingly.
+
+This small method does the job (using the received-hash)
+```ruby
+#
+def place_the_order( contract: IB::Symbols::Stocks.wfc)  
+            # First, get the current connection
+		ib =  IB::Connection.current
+		raise 'Unable to place order, no connection' unless ib && ib.connected?
+            # Ask the TWS for the last available price for the asset, 
+            # Optional: switch to delayed data, if no market-data subscription is booked;
+            # Unsubscribe from the Marketdata-Feed after successfully received the data
+ 		ib.send_message :RequestMarketDataType, :market_data_type => :delayed
+		the_id = ib.send_message :RequestMarketData, contract:  contract
+		ib.wait_for :TickPrice
+		ib.send_message :CancelMarketData, id: the_id
+             # We received High, Low, (perhaps open and close, too), choose the maximum value for reference
+             # and clear the received-array for proper bookkeeping
+		last_price = ib.received[:TickPrice].price.map(&:to_f).max
+		ib.clear_received :TickPrice
+	     # let the calling method decide how to use the price 
+	     # the calling method should return a valid order
+		order =  yield(last_price)
+             # to finish, we place the order using the given contract and return the order_id
+		the_order_id = ib.place_order order, contract      
+		ib.wait_for :OpenOrder, 3
+		the_order_id  # return value
+end
+```
+
+Now we can easily place our order.
+For example place a limit order 5 % below the actual value:
+
+```ruby
+ the_quantity: 223
+ the_order_id = place_the_order( contract: IB::Stock.new( symbol: 'TAP') ) do | the_market_price |
+	                         the_market_price =  the_market_price - ( the_market_price * 0.05 ) 
+                                 # the limit-order is returned to our helper-method
+                                 IB::Limit.order size: the_quantity, 
+                                                price: the_market_price, 
+                                               action: :buy,
+                                                  tif: 'GTC',
+			                      account:"Uxxxx"
+                 end
+```
