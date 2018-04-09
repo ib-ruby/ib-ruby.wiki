@@ -31,7 +31,7 @@ IB::ArgumentError (IB::Limit.order -> A necessary field is missing: limit_price:
 
 ```
 ## Summary Method
-Order-Prototypes come with a »summary« class-method
+Order-Prototypes provide a »summary« class-method
 ```
 > print Limit.summary
 	A Limit order is an order to buy or sell at a specified price or better. 
