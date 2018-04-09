@@ -43,6 +43,6 @@ For example place a limit order 5 % below the actual value:
                                                 price: the_market_price, 
                                                action: :buy,
                                                   tif: 'GTC',
-			                      account:"Uxxxx"
+			                      account: "Uxxxx"
                  end
 ```
