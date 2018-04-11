@@ -36,6 +36,8 @@ I, [2018-03-22T06:26:53.248435 #1969]  INFO -- : <ContractDataEnd: request_id 45
 
  :RequestContractDetails = :RequestContractData 
 
+ :RequestExecutions
+
  :RequestFundamentalData 
 
  :RequestHeadTimeStamp 
@@ -53,4 +55,6 @@ I, [2018-03-22T06:26:53.248435 #1969]  INFO -- : <ContractDataEnd: request_id 45
  :RequestScannerSubscription 
 
  :RequestSecurityDefinitionOptionParameters = :ReqSecDefOptParams  = :RequestOptionChainDefinition 
+ 
+ 
 
