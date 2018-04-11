@@ -56,8 +56,8 @@ I, [2018-03-22T09:03:23.601694 #1501]  INFO -- : <OrderStatus: <OrderState: Subm
 ## Examples
 In the example-section Order-Prototypes are used to demonstrate the placement-processs
 
-* place_order
-* place_combo_order
-* place_butterfly_order
-* place_bracket_order
+* [place_order](https://github.com/ib-ruby/ib-ruby/tree/master/example/place_order)
+* [place_combo_order](https://github.com/ib-ruby/ib-ruby/tree/master/example/place_combo_order)
+* [place_butterfly_order](https://github.com/ib-ruby/ib-ruby/tree/master/example/place/butterlry_order)
+* [place_bracket_order](https://github.com/ib-ruby/ib-ruby/tree/master/example/place_bracket_order)
  
