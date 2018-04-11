@@ -58,6 +58,6 @@ In the example-section Order-Prototypes are used to demonstrate the placement-pr
 
 * [place_limit_order](https://github.com/ib-ruby/ib-ruby/tree/master/example/place_limit_order)
 * [place_combo_order](https://github.com/ib-ruby/ib-ruby/tree/master/example/place_combo_order)
-* [place_butterfly_order](https://github.com/ib-ruby/ib-ruby/tree/master/example/place/butterfly_order)
+* [place_butterfly_order](https://github.com/ib-ruby/ib-ruby/tree/master/example/place_butterfly_order)
 * [place_bracket_order](https://github.com/ib-ruby/ib-ruby/tree/master/example/place_bracket_order)
  
