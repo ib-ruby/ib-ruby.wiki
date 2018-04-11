@@ -22,7 +22,7 @@ I, [2018-03-22T06:26:53.248262 #1969]  INFO -- : <Stock: AAPL USD>
 I, [2018-03-22T06:26:53.248435 #1969]  INFO -- : <ContractDataEnd: request_id 456 >
 ```
 ## Examples using this feature
-* contract_details
+* [contract_details}(https://github.com/ib-ruby/ib-ruby/tree/master/example/contract_details)
 * historic_data
 * option_data
 * volatility_research
