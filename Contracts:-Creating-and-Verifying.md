@@ -45,6 +45,8 @@ Multiple Contracts are stored in _IB::Connection.current.received[:ContractData]
  => [25, 5] 
 ``` 
 
+For option contracts please refer to [Using-Expiry-&-LastTradingDate](https://github.com/ib-ruby/ib-ruby/wiki/Contracts:-Using-Expiry-&-LastTradingDay)
+
 If the [Gateway](https://github.com/ib-ruby/ib-ruby/wiki/Gateway) is used, the _received_-Array is absent. Instead advisor.contracts can be used to store returned contracts. The array can accessed thread-safe, which is required due to the asynchronous behavior of the tws-server.
 
 ```
