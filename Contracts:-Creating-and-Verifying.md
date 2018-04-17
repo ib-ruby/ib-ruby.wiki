@@ -45,7 +45,7 @@ Multiple Contracts are stored in _IB::Connection.current.received[:ContractData]
  => [25, 5] 
 ``` 
 ### Contract#verify may be used as switch
-Contract_veryfy returns the count of detected contracts in the IB-Database. This enables its use in an if-then-else-branch.
+Contract_verify returns the count of detected contracts in the IB-Database. This enables its use in an if-then-else-branch.
 ```ruby
 > softbank = IB::Stock.new symbol: 9984, currency: 'CHF' , primary_exchange:'EBS'
 > if softbank.verify
