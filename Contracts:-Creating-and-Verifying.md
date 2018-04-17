@@ -29,7 +29,12 @@ I, [2018-03-27T20:36:06.716575 #26888]  INFO -- : <ContractDataEnd: request_id 4
 ```
 Verify uses defaults defined  in the »contract_config«-file and sends a :RequestContractData-Message and updates the defined contract in place. 
 
+***
+
 **Contract#verify returns the number of detected contracts and modifies the contract-object**
+
+***
+
 
 Multiple Contracts are stored in _IB::Connection.current.received[:ContractData]_  (if received is active) **and** are accessible in an optional block:
 ```ruby
