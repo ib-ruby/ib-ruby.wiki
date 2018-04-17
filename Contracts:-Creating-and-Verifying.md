@@ -44,8 +44,18 @@ Multiple Contracts are stored in _IB::Connection.current.received[:ContractData]
 > dax_futures.multiplier
  => [25, 5] 
 ``` 
+### Contract#verify may be used as switch
+The most useful application is to use Contract#verify in a if-then-else-branch.
+```ruby
+> softbank = IB::Stock.new symbol: 9984, currency: 'CHF' , primary_exchange:'EBS'
+> if softbank.verify
+>    IB::Limit.order contract: softbank, action: :buy, price: buy_price , size: order_size 
+> else
+>    logger.error { "Contract #{softbank.to_human}: something is wrong or missing " }
+> end
+```
 
-For further details in using [Expiry-&-LastTradingDate](https://github.com/ib-ruby/ib-ruby/wiki/Contracts:-Using-Expiry-&-LastTradingDay) of option- and future contracts, please refer to the [wiki page](https://github.com/ib-ruby/ib-ruby/wiki/Contracts:-Using-Expiry-&-LastTradingDay).
+For further details using [Expiry-&-LastTradingDate](https://github.com/ib-ruby/ib-ruby/wiki/Contracts:-Using-Expiry-&-LastTradingDay) of option- and future contracts, please refer to the [wiki page](https://github.com/ib-ruby/ib-ruby/wiki/Contracts:-Using-Expiry-&-LastTradingDay).
 
 If the [Gateway](https://github.com/ib-ruby/ib-ruby/wiki/Gateway) is used, the _received_-Array is absent. Instead advisor.contracts can be used to store returned contracts. The array can accessed thread-safe, which is required due to the asynchronous behavior of the tws-server.
 
