@@ -54,7 +54,24 @@ Contract_verify returns the count of detected contracts in the IB-Database. This
 >    logger.error { "Contract #{softbank.to_human}: something is wrong or missing " }
 > end
 ```
+### Renewed usage of #verify
+If sufficient information is present in the IB::Contract-Object, verify does not query the TWS-Database. It instantly aborts (returning  '1' :true). The Object is unchanged. Essential attributes are:
+ 
+  :con_id, :last_trading_day, :symbol, :contract_details
 
+If these are present, a reassignment of an attribute may lead to unexpected behavior. However, #reset_attributes corrects that.
+```ruby
+> softbank = IB::Stock.new symbol: 9984, currency: 'JPY' 
+ => #<IB::Stock:0x0000000003206d10 @attributes={:symbol=>"9984", :currency=>"JPY", :con_id=>0, :exchange=>"SMART", ... } 
+> softbank.verify     => 1 
+> softbank.con_id     => 14019490 
+> softbank.currency =  'EUR'
+> softbank.verify     => 1 
+> softbank.con_id     => 14019490    # unchanged
+> softbank.reset_attributes; softbank.currency = 'EUR' 
+> softbank.verify
+Not a valid Contract :: <Stock: 9984 EUR>
+```
 For further details using [Expiry-&-LastTradingDate](https://github.com/ib-ruby/ib-ruby/wiki/Contracts:-Using-Expiry-&-LastTradingDay) of option- and future contracts, please refer to the [wiki page](https://github.com/ib-ruby/ib-ruby/wiki/Contracts:-Using-Expiry-&-LastTradingDay).
 
 If the [Gateway](https://github.com/ib-ruby/ib-ruby/wiki/Gateway) is used, the _received_-Array is absent. Instead advisor.contracts can be used to store returned contracts. The array can accessed thread-safe, which is required due to the asynchronous behavior of the tws-server.
