@@ -25,8 +25,8 @@ When a new query should be based on a previous queried contract, _last_trading_d
 
 ```ruby
 > g =  go.first
-> g.expiry = 201903
 > g.reset_attributes
+> g.expiry = 201903    # a number or a string is accepted
 > g.verify
 Not a valid Contract :: <Option: GE 201903 call 15.0 SMART USD> 
  => 0 
