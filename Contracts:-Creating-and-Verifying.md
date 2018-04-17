@@ -72,7 +72,7 @@ If these are present, a reassignment of an attribute may lead to unexpected beha
 > softbank.verify
 Not a valid Contract :: <Stock: 9984 EUR>
 ```
-For further details using [Expiry-&-LastTradingDate](https://github.com/ib-ruby/ib-ruby/wiki/Contracts:-Using-Expiry-&-LastTradingDay) of option- and future contracts, please refer to the [wiki page](https://github.com/ib-ruby/ib-ruby/wiki/Contracts:-Using-Expiry-&-LastTradingDay).
+For further details using [Expiry-&-LastTradingDate](https://github.com/ib-ruby/ib-ruby/wiki/Contracts:-Using-Expiry-&-LastTradingDay) in option- and future contracts, please refer to the [wiki page](https://github.com/ib-ruby/ib-ruby/wiki/Contracts:-Using-Expiry-&-LastTradingDay).
 
 If the [Gateway](https://github.com/ib-ruby/ib-ruby/wiki/Gateway) is used, the _received_-Array is absent. Instead advisor.contracts can be used to store returned contracts. The array can accessed thread-safe, which is required due to the asynchronous behavior of the tws-server.
 
