@@ -59,7 +59,7 @@ If sufficient information is present in the IB::Contract-Object, verify does not
  
   :con_id, :last_trading_day, :symbol, :contract_details
 
-If these are present, reassignments may lead to unexpected behavior. However, #reset_attributes corrects that.
+If these are present reassignments may lead to unexpected behavior. However #reset_attributes corrects that.
 ```ruby
 > softbank = IB::Stock.new symbol: 9984, currency: 'JPY' 
  => #<IB::Stock:0x0000000003206d10 @attributes={:symbol=>"9984", :currency=>"JPY", :con_id=>0, :exchange=>"SMART", ... } 
