@@ -36,7 +36,8 @@ The methods verifies the contract, if necessary and adjusts the price to the `mi
 The response is stored in `Account.orders`
 ```ruby
 > G.active_accounts[1].orders.to_human
- => ["<Order: LMT GTC buy 100 45.0 New #1/ from 3000/DU167349>", "<Order: LMT GTC buy 100.0 45.0 Submitted #1/693213230 from 3000/DU167349>"]
+ => ["<Order: LMT GTC buy 100 45.0 New #1/ from 3000/DU167349>",
+     "<Order: LMT GTC buy 100.0 45.0 Submitted #1/693213230 from 3000/DU167349>"]
 ```
 To modify the order, just change the desired attribute.  `the_order#local_id` is updated throught `Account#place_order`. When transmitting the changed order, the tws assigns it to the previously placed order.
 ```ruby
@@ -45,7 +46,8 @@ To modify the order, just change the desired attribute.  `the_order#local_id` is
 > G.active_accounts[1].modify_order order: the_order
  => 1 
 > G.active_accounts[1].orders.to_human
- => ["<Order: LMT GTC buy 600 45.0 New #1/ from 3000/DU167349>", "<Order: LMT GTC buy 600.0 45.0 Submitted #1/693213230 from 3000/DU167349>"] 
+ => ["<Order: LMT GTC buy 600 45.0 New #1/ from 3000/DU167349>", 
+     "<Order: LMT GTC buy 600.0 45.0 Submitted #1/693213230 from 3000/DU167349>"] 
 ```
 ## Impossible Modification
 If the TWS cannot process the desired modification, an `:Alert`-Message is fired
@@ -58,7 +60,8 @@ _(continuing bin/gateway.rb )_
  ----------------105-----
 TWS Error 105: Order being modified does not match original order
 > G.active_accounts[1].orders.to_human
- => ["<Order: LMT GTC sell 600 45.0 New #1/ from 3000/DU167349>", "<Order: LMT GTC buy 600.0 45.0 Rejected #1/693213230 from 3000/DU167349>"]  
+ => ["<Order: LMT GTC sell 600 45.0 New #1/ from 3000/DU167349>", 
+     "<Order: LMT GTC buy 600.0 45.0 Rejected #1/693213230 from 3000/DU167349>"]  
 ```
 The `Account.orders`-Array is updated, the last status (Rejected) is noticed, as the still active Order (buy).
 
@@ -74,6 +77,7 @@ The Gateway-Application updates the `Account.orders`-Array accordingly
  ----------------202-----
 
 > G.active_accounts[1].orders.to_human
- => ["<Order: LMT GTC sell 600 45.0 New #1/ from 3000/DU167349>", "<Order: LMT GTC buy 600.0 45.0 Cancelled #1/693213230 from 3000/DU167349>"] 
+ => ["<Order: LMT GTC sell 600 45.0 New #1/ from 3000/DU167349>", 
+     "<Order: LMT GTC buy 600.0 45.0 Cancelled #1/693213230 from 3000/DU167349>"] 
 ```
 Now the order-record informs about the successfully canceled order.
