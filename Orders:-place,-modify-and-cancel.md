@@ -81,3 +81,15 @@ The Gateway-Application updates the `Account.orders`-Array accordingly
      "<Order: LMT GTC buy 600.0 45.0 Cancelled #1/693213230 from 3000/DU167349>"] 
 ```
 Now the order-record informs about the successfully canceled order.
+
+## The OrderState-History
+The Gateway Application does some bookkeeping of `:OrderState`-Messages.
+
+The history of the order-process is stored in `Account.orders.order_states`
+```ruby
+puts G.active_accounts[1].orders.order_states.to_human.join("\n")
+<OrderState: New #/ from  filled 0/0 at 0/0>
+<OrderState: Submitted #1/693213230 from 3000 filled 0.0/600.0 at 0.0/0.0 why_held >
+<OrderState: Rejected #1/693213230 from  warning 105: Order being modified does not match original order>
+<OrderState: Cancelled #1/693213230 from 3000 filled 0.0/600.0 at 0.0/0.0 why_held >
+```
