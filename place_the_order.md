@@ -31,7 +31,8 @@ def place_the_order( contract: IB::Symbols::Stocks.wfc)
 end
 ```
 
-Now we can easily place our order.
+Now its easy to place an order.
+
 For example place a limit order 5 % below the actual value:
 
 ```ruby
