@@ -6,7 +6,7 @@ C.send_message :PlaceOrder, contract: IB::Symbols::Stocks.wfc ,
                             order: Limit.order( action: :buy, size: 100, price: 50 ),
                             local_id: C.next_local_id
 ```
-The TWS responses with `:OpenOrder` and `OrderStatus` messages. 
+TWS responses with `:OpenOrder` and `OrderStatus` messages. 
 
 This message is used to place _and_ to modify orders.
 
