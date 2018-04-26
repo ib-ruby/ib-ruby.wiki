@@ -3,7 +3,7 @@ A comprehensive approach to systematically place an order.
 Sometimes its necessary to place an order in some relation to the market-price. 
 `place_the_order` is a helper-method, that eases the process of requesting the market-data-feed, obtaining some values and canceling the feed accordingly.
 
-This method is bases on an active @received-hash
+This method is based on an active @received-hash
 ```ruby
 #
 def place_the_order( contract: IB::Symbols::Stocks.wfc)  
