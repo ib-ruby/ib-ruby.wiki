@@ -33,7 +33,7 @@ end
 
 Now its easy to place an order.
 
-For example: place a limit order 5 % below the actual value:
+For example _place a limit order 5 % below the actual value_:
 
 ```ruby
  the_quantity = 223
