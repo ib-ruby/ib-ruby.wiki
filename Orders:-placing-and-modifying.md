@@ -1,0 +1,62 @@
+To place an order, basicly a `:PlaceOrder`- Message has to be transmitted
+
+_(in bin/console.rb )_
+```ruby
+C.send_message :PlaceOrder, contract: IB::Symbols::Stocks.wfc , 
+                            order: Limit.order( action: :buy, size: 100, price: 50 ),
+                            local_id: C.next_local_id
+```
+The TWS responses with `:OpenOrder` and `OrderStatus` messages. 
+
+This message is used to place _and_ to modify orders.
+
+## Connection
+Plain vanilla IB-Ruby provides handy `Connection#place_order` and `Connection#modify_order` methods.
+```ruby
+> the_order =  Limit.order action: :buy, size: 100, price: 50
+> the_contract = IB::Symbols::Stocks.wfc 
+> order_id = C.place_order the_order, the_contract 
+# adjust the price and transmit the modification
+> the_order.price = 51
+> the_order.local_id = order_id
+> C.modify_order the_order, the_contract
+```
+
+## Gateway
+The gateway application handles orders at the account-level. 
+
+Order-Objects can establish a link to a contract, thus only one argument is needed to initiate the process
+
+_(in bin/gateway.rb )_
+```ruby
+> the_order =  Limit.order action: :buy, size: 100, price: 45, contract: IB::Symbols::Stocks.wfc
+> G.active_accounts[1].place_order order: the_order
+```
+The methods verifies the contract, if necessary and adjusts the price to the `min_tick` requirements of the contract.
+The response is stored in `Account.orders`
+```ruby
+> G.active_accounts[1].orders.to_human
+ => ["<Order: LMT GTC buy 100 45.0 New #1/ from 3000/DU167349>", "<Order: LMT GTC buy 100.0 45.0 Submitted #1/693213230 from 3000/DU167349>"]
+```
+To modify the order, just change the desired attribute.  `the_order#local_id` is updated throught `Account#place_order`. When transmitting the changed order, the tws assigns it to the previously placed order.
+```ruby
+> the_order.total_quantity = 600
+ => 600 
+> G.active_accounts[1].modify_order order: the_order
+ => 1 
+> G.active_accounts[1].orders.to_human
+ => ["<Order: LMT GTC buy 600 45.0 New #1/ from 3000/DU167349>", "<Order: LMT GTC buy 600.0 45.0 Submitted #1/693213230 from 3000/DU167349>"] 
+```
+## Impossible Modification
+If the TWS cannot process the desired modification, an `:Alert`-Message is fired
+
+_(continuing bin/gateway.rb )_
+```ruby
+> the_order.action =  :sell
+> G.active_accounts[1].modify_order order: the_order 
+> Got message 4 (IB::Messages::Incoming::Alert)
+ ----------------105-----
+TWS Error 105: Order being modified does not match original order
+> G.active_accounts[1].orders.to_human
+ => ["<Order: LMT GTC sell 600 45.0 New #1/ from 3000/DU167349>", "<Order: LMT GTC buy 600.0 45.0 Rejected #1/693213230 from 3000/DU167349>"]   # unchanged 
+```
