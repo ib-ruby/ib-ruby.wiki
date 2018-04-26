@@ -58,5 +58,22 @@ _(continuing bin/gateway.rb )_
  ----------------105-----
 TWS Error 105: Order being modified does not match original order
 > G.active_accounts[1].orders.to_human
- => ["<Order: LMT GTC sell 600 45.0 New #1/ from 3000/DU167349>", "<Order: LMT GTC buy 600.0 45.0 Rejected #1/693213230 from 3000/DU167349>"]   # unchanged 
+ => ["<Order: LMT GTC sell 600 45.0 New #1/ from 3000/DU167349>", "<Order: LMT GTC buy 600.0 45.0 Rejected #1/693213230 from 3000/DU167349>"]  
 ```
+The `Account.orders`-Array is updated, the last status (Rejected) is noticed, as the still active Order (buy).
+
+## Canceling Orders
+To Cancel an order, its sufficient to transmit a `:CancelOrder`-Message with  `Order.local_id` as parameter.
+The TWS responses with an `OrderStatus` and an `:Alert`-Message 
+
+The Gateway-Application updates the `Account.orders`-Array accordingly
+```ruby
+> G.cancel_order the_order.local_id
+> Got message 3 (IB::Messages::Incoming::OrderStatus)
+> Got message 4 (IB::Messages::Incoming::Alert)
+ ----------------202-----
+
+> G.active_accounts[1].orders.to_human
+ => ["<Order: LMT GTC sell 600 45.0 New #1/ from 3000/DU167349>", "<Order: LMT GTC buy 600.0 45.0 Cancelled #1/693213230 from 3000/DU167349>"] 
+```
+Now the order-record informs about the successfully canceled order.
