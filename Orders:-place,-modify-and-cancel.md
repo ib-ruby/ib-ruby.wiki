@@ -23,7 +23,7 @@ Plain vanilla IB-Ruby provides handy `Connection#place_order` and `Connection#mo
 ```
 The response is stored in `Connection.received` 
 
-(C.received[:OpenOrder], C.received[OrderStatus], C.received[:Alert] in `./console.rb`.)
+(`C.received[:OpenOrder]`, `C.received[OrderStatus]`, `C.received[:Alert]` in `./console.rb`.)
 ## Gateway
 The gateway application handles orders at the account-level. 
 
