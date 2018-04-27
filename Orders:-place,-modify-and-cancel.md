@@ -55,6 +55,9 @@ To modify the order, just change the desired attributes.  `the_order#local_id` i
 ## Impossible Modification
 If the TWS cannot process the desired modification, an `:Alert`-Message is fired
 
+___Notice:___ According to the [Interactive Brokers Documentation](https://interactivebrokers.github.io/tws-api/modifying_orders.html), "_it is not generally recommended to try to change order fields aside from order price, size, and tif (for DAY -> IOC modifications). To change other parameters, it might be preferable to instead cancel the open order, and create a new one._"
+ 
+
 _(continuing bin/gateway.rb )_
 ```ruby
 > the_order.action =  :sell
