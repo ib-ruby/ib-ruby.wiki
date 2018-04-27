@@ -35,14 +35,14 @@ _(in bin/gateway.rb )_
                            contract: IB::Symbols::Stocks.wfc
 > G.active_accounts[1].place_order order: the_order
 ```
-The methods verifies the contract, if necessary and adjusts the price to the `min_tick` requirements of the contract.
+If necessary, the method verifies the contract and adjusts the price to the `min_tick` requirements of the contract.
 The response is stored in `Account.orders`
 ```ruby
 > G.active_accounts[1].orders.to_human
  => ["<Order: LMT GTC buy 100 45.0 New #1/ from 3000/DU167349>",
      "<Order: LMT GTC buy 100.0 45.0 Submitted #1/693213230 from 3000/DU167349>"]
 ```
-To modify the order, just change the desired attribute.  `the_order#local_id` is updated throught `Account#place_order`. When transmitting the changed order, the tws assigns it to the previously placed order.
+To modify the order, just change the desired attributes.  `the_order#local_id` is updated through `Account#place_order`. When transmitting the changed order, TWS assigns it to the previously placed order.
 ```ruby
 > the_order.total_quantity = 600
  => 600 
@@ -70,7 +70,7 @@ The `Account.orders`-Array is updated, the last status (Rejected) is noticed, as
 
 ## Canceling Orders
 To Cancel an order, its sufficient to transmit a `:CancelOrder`-Message with  `Order.local_id` as parameter.
-The TWS responses with an `OrderStatus` and an `:Alert`-Message 
+TWS responses with an `OrderStatus` and an `:Alert`-Message 
 
 The Gateway-Application updates the `Account.orders`-Array accordingly
 ```ruby
