@@ -27,7 +27,7 @@ Connection established on Port  4002, client_id 3000 used
  => "<Account: account: DF167347 connected: true created_at: 2018-04-07 17:10:44 +0000>" 
 
 ```
-Contracts, Account- and Portfolio-Values are fetched automatically and assigned to the account-objects
+`Contracts`, `Account-` and `PortfolioValues` are fetched automatically upon connection and assigned to the account-objects
 ```ruby
 > G.active_accounts.first.contracts.to_human
  => ["<Stock: BLUE EUR>", "<Stock: CBA AUD>", "<Stock: CIEN USD>", "<Stock: CSCO USD>", "<Stock: DBA USD>", "<Stock: DBB USD>", "<Stock: GE USD>", "<Option: GOOG 20190118 call 1130.0 SMART USD>", "<Option: GOOG 20190118 call 1150.0 SMART USD>", "<Option: GOOG 20190118 call 1170.0 SMART USD>", "<Stock: LHA EUR>", "<Stock: NEU USD>", "<Stock: WFC USD>", "<Stock: WMT USD>"] 
