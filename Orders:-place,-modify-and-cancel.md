@@ -31,7 +31,8 @@ Order-Objects can establish a link to a contract, thus only one argument is need
 
 _(in bin/gateway.rb )_
 ```ruby
-> the_order =  Limit.order action: :buy, size: 100, price: 45, contract: IB::Symbols::Stocks.wfc
+> the_order =  Limit.order action: :buy, size: 100, price: 45, 
+                           contract: IB::Symbols::Stocks.wfc
 > G.active_accounts[1].place_order order: the_order
 ```
 The methods verifies the contract, if necessary and adjusts the price to the `min_tick` requirements of the contract.
