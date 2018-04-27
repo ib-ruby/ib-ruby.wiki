@@ -1,4 +1,4 @@
-IB::Gateway stores requested data in an in-line database.
+__`IB::Gateway`__ stores requested data in an in-line database.
 
 Upon initialization, it detects active accounts and stores them in a thread safe array. 
 
