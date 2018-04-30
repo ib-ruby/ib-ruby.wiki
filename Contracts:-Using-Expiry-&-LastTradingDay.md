@@ -32,7 +32,7 @@ using the [#verify](https://github.com/ib-ruby/ib-ruby/wiki/Contracts:-Creating-
 ```
 
 
-When a new query should be based on a previous queried contract, `last_trading_day`, `con_id` and `contract_detail` are to be set to nil. To ease this process, `Contract#reset_attributes` is defined
+When a new query should be based on a previous queried contract, `last_trading_day`, `con_id` and `contract_detail` have to be set to nil. To ease this process, `Contract#reset_attributes` is defined
 
 ```ruby
 > g =  ge_options.first
