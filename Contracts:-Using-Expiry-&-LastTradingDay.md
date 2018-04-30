@@ -18,7 +18,7 @@ IB-Ruby still uses `expiry` to query Options and Futures. However, the  `last_tr
 > IB::Option.new symbol: 'GE', strike: 15, expiry: 201901
 ```
 covers all options which expire in January 2019. When requested (either by `send_message(:RequestContractDetails)` or 
-using the [#verify](https://github.com/ib-ruby/ib-ruby/wiki/Contracts:-Creating-and-Verifying) method of `IB::Contract` Call- and Put-options with a strike of 15$ which expire in January 2019 are returned.
+using the [#verify](https://github.com/ib-ruby/ib-ruby/wiki/Contracts:-Creating-and-Verifying) method of `IB::Contract` Call- and Put-options with a strike of 15$ expiring in January 2019 are returned.
 
 ```ruby
 > ge_options = []; 
