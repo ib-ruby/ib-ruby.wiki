@@ -40,7 +40,7 @@ First we read an option chain into our collection
 
 ```ruby
 > IB::Symbols.allocate_collection :Test
-> IB::Symbols::Options.ibm_lazy_strike.verify{|y| Symbols::Test.add_contract y.strike.to_s, y }  ==> 29
+> IB::Symbols::Options.ibm_lazy_strike.verify{|y| Symbols::Test.add_contract y.strike.to_i, y }  ==> 29
 ```
 Now, 29 Options are stored in our collection.
 We can inspect and manipulate them as comfortably as ordinary Arrays:
@@ -49,6 +49,7 @@ We can inspect and manipulate them as comfortably as ordinary Arrays:
 > IB::Symbols::Test.first.to_human                 => "<Option: IBM 20180921 put 100.0 SMART USD>"  
 > IB::Symbols::Test.map &:strike
  => [100.0, 105.0, 110.0, 115.0, 120.0, 125.0, 130.0, 135.0, 140.0, 145.0, 150.0, 155.0, 160.0, 165.0, 170.0, 175.0, 180.0, 185.0, 190.0, 195.0, 200.0, 210.0, 220.0, 230.0, 80.0, 85.0, 90.0, 95.0, 75.0] 
+> IB::Symbols::Test[100].to_human                 => "<Option: IBM 20180921 put 100.0 SMART USD>"
 > IB::Symbols::Test.find{| x | x.strike == 130 }.to_human
  => "<Option: IBM 20180921 put 130.0 SMART USD>" 
 > puts IB::Symbols::Test.find_all {| x | x.strike > 130 && x.strike < 190 }.to_human.join "\n"
