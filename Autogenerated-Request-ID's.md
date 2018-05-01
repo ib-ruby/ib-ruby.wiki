@@ -1,4 +1,4 @@
-Several message-calls use an `id`, `ticker_id` or `request_id` to distinguish between separate requests.
+Several message-calls use `id`, `ticker_id` or `request_id` to distinguish between separate requests.
 You can either specify the `id` or delegate it to `IB-Ruby`.
 
 To delegate, just omit the specification of an `id` of any kind. 
