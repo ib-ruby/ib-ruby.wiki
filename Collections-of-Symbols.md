@@ -1,6 +1,6 @@
 The GUI-Version of the TWS organizes symbols in different pages. 
 
-`_IB-Ruby_` uses the same concept to organize and optimize the operational issues and to support complex trading efforts, as rolling of option and future contrats, organize the cycle 
+_IB-Ruby_ uses the same concept to organize and optimize the operational issues and to support complex trading efforts, as rolling of option and future contrats, organize the cycle 
 
   * sell naked Option until assigned,
   * sell covered Calls until assigned
