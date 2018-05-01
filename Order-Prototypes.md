@@ -5,13 +5,13 @@ There might be a reason for each and everyone. It' s virtually impossible to kno
 `**IB-Ruby**` offers Order-Prototypes to simplify the ordering process.
 
 ## List of Prototypes
- * Market,  MarketIfTouched, MarketOnClose, MarketOnOpen, AtAuction
- * Limit,  Discretionary, Sweep2Fill, LimitIfTouched, LimitOnClose, LimitOnOpen
- * SimpleStop, StopLimit, StopProtected, TrailingStop, TrailingStopLimit
- * ForexLimit
- * Volatility
- * Combo
- * Pegged2Primary, Pegged2Market, Pegged2Stock, Pegged2Benchmark 
+ * `Market`,  `MarketIfTouched`, `MarketOnClose`, `MarketOnOpen`, `AtAuction`
+ * `Limit`,  `Discretionary`, `Sweep2Fill`, `LimitIfTouched`, `LimitOnClose`, `LimitOnOpen`
+ * `SimpleStop`, `StopLimit`, `StopProtected`, `TrailingStop`, `TrailingStopLimit`
+ * `ForexLimit`
+ * `Volatility`
+ * `Combo`
+ * `Pegged2Primary`, `Pegged2Market`, `Pegged2Stock`, `Pegged2Benchmark` 
 
 ## Commandline autocomplete
 For every OrderPrototpye, a handy command line autocomplete mechanism is provided.
@@ -31,7 +31,7 @@ IB::ArgumentError (IB::Limit.order -> A necessary field is missing: limit_price:
 
 ```
 ## Summary Method
-Order-Prototypes provide a »summary« class-method
+Order-Prototypes provide a `summary` class-method
 ```
 > print Limit.summary
 	A Limit order is an order to buy or sell at a specified price or better. 
@@ -41,7 +41,7 @@ Order-Prototypes provide a »summary« class-method
 ```
 
 ## Additional Arguments
-Order-Prototypes are just a wrapper for  »IB::Order.new«. Other arguments(properties) can specified as usual
+Order-Prototypes are just a wrapper for  `IB::Order.new`. Other arguments(properties) can specified as usual
 ```
 > C.place_order order, IB::Symbols::Stocks.wfc 
 09:00:50.168 Got message 4 (IB::Messages::Incoming::Alert)
