@@ -9,7 +9,7 @@ Next [Bundle](http://bundler.io/) has to be installed. Its a gem, which is avail
 ```
  $ gem install bundler
 ```
-Its time to clone `**IB-Ruby**` and to install it.
+Its time to clone **`IB-Ruby`** and to install it.
 ```
  $ mkdir ~/workspace && cd ~/workspace
  $ git clone https://github.com/ib-ruby/ib-ruby.git
@@ -19,3 +19,40 @@ Its time to clone `**IB-Ruby**` and to install it.
 ```
 Assuming a running TWS or Gateway, everything is in place to discover all features in the [console](Console)
  
+## Create a Project using IB-Ruby
+**`IB-Ruby`** is a Ruby-Gem and intended to support ruby projects.
+
+Setup an new project:
+```
+$ mkdir ~/workspace/trading_project && cd ~/workspace/trading_project
+$ git init                                 # Version Control
+$ cp ../ib-ruby/.gitignore .               # use the same directives than ib-ruby
+$ bundle init                              # create Gemfile
+```
+Edit `Gemfile` and add the following
+```
+$ vi Gemfile
+
+gem "ib-ruby", path: "../ib-ruby/" 
+```
+and finally 
+```
+$ bundle install
+```
+Now, every script using 
+```
+require 'bundler/setup'
+require 'ib-ruby'
+```
+can address the services of **`IB-Ruby`** 
+
+This is easiest demonstrated by copying an example-file to out project 
+```
+$ cd lib
+$ cp ../../ib-ruby/example/account_positions account_positions.rb
+$ ruby account_positions.rb
+ # TWS Warning 2104: Market data farm connection is OK:usfarm
+ #(...)
+ #<PositionValue: DU167348 ->  <Stock: DBB USD> ( Amount -1.0) : Market-Price 17.6295 >
+```
+
