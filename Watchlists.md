@@ -43,9 +43,10 @@ First read an option chain into the collection
 
 ```ruby
 > IB::Symbols.allocate_collection :Test
-> IB::Symbols::Options.ibm_lazy_strike.verify{|y| Symbols::Test.add_contract y.strike.to_i, y }  ==> 29
+> IB::Symbols::Options.ibm_lazy_strike.verify{|y| Symbols::Test.add_contract y.strike.to_i, y }  
+ => 29
 ```
-29 Options are stored in our collection.
+29 Options are stored in the collection.
 They can be inspected and manipulated as comfortably as ordinary arrays:
 ```ruby
 > IB::Symbols::Test.size                           => 29
