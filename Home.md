@@ -2,7 +2,7 @@
 
 [Setup](Setup-Ruby-and-Install-the-Program)  describes how to setup the environment, to install **`IB-Ruby`** locally and start a project that has access to the TWS.
 
-[Console][Console] guides through first experiments with the softwaer
+[Console](Console) guides through first experiments with the softwaer
 
 
 
