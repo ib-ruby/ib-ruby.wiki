@@ -1,6 +1,6 @@
 The GUI-Version of the TWS organizes symbols in different pages (Watchlists). 
 
-_IB-Ruby_ uses the same concept to organize and optimize operational issues and to support research and systematic trading efforts. The lists are organized as `Enumerator`, which extents its use.
+_IB-Ruby_ uses the same concept to organize and optimize operational issues and to support research and systematic trading efforts. The lists are organized as `Enumerator`, which extents its use. This feature lives entirely in the filesystem, no database is required, no further dependency is involved.
 
 
 Below is demonstrated, how OptionChains are stored in a SymbolCollection and how its members are accessed.  A sample of a systematic trading effort is event-based rolling of option and future contracts, organize the cycle 
