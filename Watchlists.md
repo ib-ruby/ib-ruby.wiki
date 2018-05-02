@@ -11,7 +11,7 @@ Below is demonstrated, how OptionChains are stored in a SymbolCollection and how
 and so on.
 
 ## Symbol Collections
-Everything is kept elementary simple: Collections are stored in the file system. The format is YAML. 
+Everything is kept elementary simple: Collections are stored as editable files. The format is YAML. 
 
 The CRUD Cycle
 ```
