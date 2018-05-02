@@ -36,7 +36,7 @@ head :012 > IB::Symbols::Demo.all
 
 ## Working with the Collection
 
-Collections that are dynamically allocated as demonstrated above implement an `Enumerator` of `IB::Contracts`.
+Dynamically allocated Collections implement an `Enumerator` of `IB::Contracts`.
 This has neat consequences. 
 
 First read an option chain into the collection
