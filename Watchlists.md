@@ -1,4 +1,4 @@
-The GUI-Version of the TWS organizes symbols in different pages (Whatchlists). 
+The GUI-Version of the TWS organizes symbols in different pages (Watchlists). 
 
 _IB-Ruby_ uses the same concept to organize and optimize operational issues and to support research and systematic trading efforts. The lists are organized as `Enumerator`, which extents its use.
 
