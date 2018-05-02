@@ -48,7 +48,7 @@ can address the services of **`IB-Ruby`**
 
 This is easiest demonstrated by copying an example-file to the (lib-directory of the) project 
 ```
-$ cd lib
+$ mkdir lib && cd lib
 $ cp ../../ib-ruby/example/account_positions account_positions.rb
 $ ruby account_positions.rb
  # TWS Warning 2104: Market data farm connection is OK:usfarm
