@@ -1,6 +1,9 @@
-The GUI-Version of the TWS organizes symbols in different pages. 
+The GUI-Version of the TWS organizes symbols in different pages (Whatchlists). 
 
-_IB-Ruby_ uses the same concept to organize and optimize operational issues and to support complex trading efforts, as rolling of option and future contrats, organize the cycle 
+_IB-Ruby_ uses the same concept to organize and optimize operational issues and to support research and systematic trading efforts. The lists are organized as `Enumerator`, which extents its use.
+
+
+Below is demonstrated, how OptionChains are stored in a SymbolCollection and how the members are accessed.  A sample of a systematic trading effort is event-based rolling of option and future contracts, organize the cycle 
 
   * sell naked Option until assigned,
   * sell covered Calls until assigned
@@ -36,14 +39,14 @@ head :012 > IB::Symbols::Demo.all
 Collections that are dynamically allocated as demonstrated above implement an `Enumerator` of `IB::Contracts`.
 This has neat consequences. 
 
-First we read an option chain into our collection
+First read an option chain into the collection
 
 ```ruby
 > IB::Symbols.allocate_collection :Test
 > IB::Symbols::Options.ibm_lazy_strike.verify{|y| Symbols::Test.add_contract y.strike.to_i, y }  ==> 29
 ```
-Now, 29 Options are stored in our collection.
-We can inspect and manipulate them as comfortably as ordinary Arrays:
+29 Options are stored in our collection.
+They can be inspected and manipulated as comfortably as ordinary arrays:
 ```ruby
 > IB::Symbols::Test.size                           => 29
 > IB::Symbols::Test.first.to_human                 => "<Option: IBM 20180921 put 100.0 SMART USD>"  
