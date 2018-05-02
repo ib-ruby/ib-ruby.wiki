@@ -1,6 +1,6 @@
 The Ruby language is not a _Mainstream-Computer-Language_.  It may be installed on your system, but is then most probably present in a not suitable version. Refer to  the [official documentation](https://www.ruby-lang.org/en/documentation/installation/).
 
-We recommend to use [rvm](https://rvm.io) to install ruby in user-space. Please follow the [install notes](https://rvm.io/rvm/install) and install the ruby-version 2.5.
+We recommend to use [rvm](https://rvm.io) to install ruby in user-space. Please follow the [install notes](https://rvm.io/rvm/install) and install ruby-version 2.5.
 ```
  $ \curl -sSL https://get.rvm.io | bash -s stable 
  $ rvm install 2.5.1
