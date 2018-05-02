@@ -5,7 +5,7 @@ We recommend to use [rvm](https://rvm.io) to install ruby in user-space. Please 
  $ \curl -sSL https://get.rvm.io | bash -s stable 
  $ rvm install 2.5.1
 ```
-Next [Bundle](http://bundler.io/) has to be installed. Its a gem, which is installed by
+Next [Bundle](http://bundler.io/) has to be installed. Its a gem, which is available through
 ```
  $ gem install bundler
 ```
