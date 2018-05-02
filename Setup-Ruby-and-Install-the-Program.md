@@ -46,7 +46,7 @@ require 'ib-ruby'
 ```
 can address the services of **`IB-Ruby`** 
 
-This is easiest demonstrated by copying an example-file to out project 
+This is easiest demonstrated by copying an example-file to the (lib-directory of the) project 
 ```
 $ cd lib
 $ cp ../../ib-ruby/example/account_positions account_positions.rb
