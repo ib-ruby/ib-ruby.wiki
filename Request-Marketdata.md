@@ -69,8 +69,9 @@ module IB
 		#keep the application running until the request finished
 		@@threads << Thread.new{ loop{ sleep 0.1; break if finalize }; tws.unsubscribe sub_id ; tws.unsubscribe s_id; puts "#{symbol} data gathered" }
 
-	end
-end # class
+	end # def 
+    end # class
+end # module
 
 ```
 Tie anything together:
