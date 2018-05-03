@@ -65,7 +65,7 @@ module IB
 		the_id = tws.send_message :RequestMarketData,  contract: self , snapshot: true 
 
 		#keep the application running until the request finished
-		@@threads << Thread.new{ loop{ sleep 0.1; break if finalize }; tws.unsubscribe sub_id ; tws.unsubscribe s_id; puts "#{symbol} data gathered" }
+		Thread.new{ loop{ sleep 0.1; break if finalize }; tws.unsubscribe sub_id ; tws.unsubscribe s_id; puts "#{symbol} data gathered" } # method returns the (running) thread
 
 	end # def 
     end # class
@@ -78,15 +78,14 @@ Tie anything together:
 require 'bundler/setup'
 require 'ib-gateway'
 
-@@threads = []
 initialize_watchlist
 IB::Gateway.new  get_account_data: false, client_id: client_id, port: port do |ib|
     ib.subscribe(:Alert ) { |msg| puts msg.to_human }
 end
 
-IB::Symbols::W1.each &:associate_ticdata
+threads = IB::Symbols::W1.map &:associate_ticdata
 	
-@@threads.each &:join   # wait until all processes terminated
+threads.each &:join   # wait until all processes terminated
 
 puts "FINISHED"
 puts "gathered data:"
