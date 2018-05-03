@@ -1,0 +1,110 @@
+The API offers the :RequestMarketData` message to address the gathering of market-related information
+```ruby
+> C.send_message :RequestMarketData, contract: IB::Symbols::Stocks.wfc, snapshot: true
+# or
+> C.send_message :RequestMarketData, contract: IB::Symbols::Stocks.wfc, ticklist: [106,107]
+```
+where items in `:ticklist` further specify the request (details in [messages/outgoing/request_marketdata](https://github.com/ib-ruby/ib-ruby/blob/master/lib/ib/messages/outgoing/request_marketdata.rb)).  Most significant are: 
+```
+ 100 - Option Volume (stocks) -> returned Tick-IDs: 29, 30
+ 101 - Option Open Interest (stocks)             -> 27, 28
+ 104 - Historical Volatility                     -> 23
+ 105 - Average Opt Volume
+ 106 - Option Implied Volatility (impvolat)      -> 24
+ 107                             (climpvlt)        
+ 411 - Realtime Historical Volatility            -> 58
+```
+
+These informations are related to `IB::Contract`, thus it seem natural to assign them to it.
+`IB::Contract` offers two link-possibilities: `:bars` and `misc`. 
+
+### Assign snapshot-data to :bars association of IB::Contract 
+
+Lets create a watchlist and fetch all contracts
+
+```ruby
+def initialize_watchlist
+	IB::Symbols.allocate_collection :W1
+
+	# if the watchlist is empty, fill with appropiate stocks
+	# The stocks can be accessed via IB::Symbols::W1[0 ..9]
+	if IB::Symbols::W1.size.zero?
+		selected_stocks = ['T', 'VZ', 'BMY', 'DE', 'KO', 'CAT', 'FL', 'IBM', 'K','GE']	
+		selected_stocks.each_with_index do | symbol, i |
+			IB::Symbols::W1.add_contract i , IB::Stock.new( symbol: symbol )
+		end
+	end
+end 
+```
+Next extend `IB::Contract` with a method to assign the gathered data to the `:bars`-association
+```ruby
+module IB
+	class Contract
+	def associate_ticdata
+
+		#tws =  IB::Connection.current 		 # get the initialized ib-rugy instance
+		# alternative: 
+		tws=  IB::Gateway.current.tws
+		the_id =  nil
+		finalize= false
+		s_id = tws.subscribe(:TickSnapshotEnd) do |msg|
+			if msg.ticker_id == the_id 
+				finalize = true
+			end
+		end
+		sub_id = tws.subscribe(:TickPrice, :TickSize,  :TickGeneric) do |msg|
+			self.bars << msg.the_data if msg.ticker_id == the_id 
+			if bars.size >=4   # if no :SnapshotEnd message is detected, finish after 4 received items
+				tws.send_message :CancelMarketData, id: the_id
+				finalize = true
+			end
+		end
+
+		#  switch to delayed data
+		tws.send_message :RequestMarketDataType, :market_data_type => :delayed
+		# initialize »the_id« that is used to identify the received tick messages
+		# by firing the market data request
+		the_id = tws.send_message :RequestMarketData,  contract: self , snapshot: true 
+
+		#keep the application running until the request finished
+		@@threads << Thread.new{ loop{ sleep 0.1; break if finalize }; tws.unsubscribe sub_id ; tws.unsubscribe s_id; puts "#{symbol} data gathered" }
+
+	end
+end # class
+
+```
+Tie anything together:
+
+```
+require 'bundler/setup'
+require 'ib-gateway'
+
+@@threads = []
+initialize_watchlist
+IB::Gateway.new  get_account_data: false, client_id: client_id, port: port do |ib|
+    ib.subscribe(:Alert ) { |msg| puts msg.to_human }
+end
+
+IB::Symbols::W1.each &:associate_ticdata
+	
+@@threads.each &:join   # wait until all processes terminated
+
+puts "FINISHED"
+puts "gathered data:"
+puts IB::Symbols::W1.map{|x| "#{x.symbol} --> #{x.bars.inspect} "}.join("\n")
+```
+
+OUTPUT
+```
+VZ data gathered
+(...)
+FINISHED
+gathered data:
+T --> [{:tick_type=>68, :price=>0.0, :size=>0, :can_auto_execute=>0}, {:tick_type=>66, :price=>0.3204e2, :size=>3, :can_auto_execute=>0}, {:tick_type=>67, :price=>0.3225e2, :size=>2, :can_auto_execute=>0}, {:tick_type=>75, :price=>0.3206e2, :size=>0, :can_auto_execute=>0}, {:tick_type=>76, :price=>0.0, :size=>0, :can_auto_execute=>0}] 
+(...)
+```
+
+
+
+
+
