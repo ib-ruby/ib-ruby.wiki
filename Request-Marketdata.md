@@ -42,9 +42,7 @@ module IB
 	class Contract
 	def associate_ticdata
 
-		#tws =  IB::Connection.current 		 # get the initialized ib-rugy instance
-		# alternative: 
-		tws=  IB::Gateway.current.tws
+		tws=  IB::Gateway.current.tws 		 # get the initialized ib-ruby instance
 		the_id =  nil
 		finalize= false
 		s_id = tws.subscribe(:TickSnapshotEnd) do |msg|
