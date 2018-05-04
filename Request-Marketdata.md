@@ -4,6 +4,9 @@ The API offers the :RequestMarketData` message to address the gathering of marke
 # or
 > C.send_message :RequestMarketData, contract: IB::Symbols::Stocks.wfc, ticklist: [106,107]
 ```
+
+
+
 where items in `:ticklist` further specify the request (details in [messages/outgoing/request_marketdata](https://github.com/ib-ruby/ib-ruby/blob/master/lib/ib/messages/outgoing/request_marketdata.rb)).  Most significant are: 
 ```
  100 - Option Volume (stocks) -> returned Tick-IDs: 29, 30
@@ -14,8 +17,41 @@ where items in `:ticklist` further specify the request (details in [messages/out
  107                             (climpvlt)        
  411 - Realtime Historical Volatility            -> 58
 ```
+The [example dir](https://github.com/ib-ruby/ib-ruby/blob/master/example/) contains a simple [market-data script](https://github.com/ib-ruby/ib-ruby/blob/master/example/market_data).
 
-These informations are related to `IB::Contract`, thus it seems natural to assign them to it.
+Another approach using the gateway:
+```ruby
+require 'bundler/setup'
+require 'ib-gateway'
+IB::Gateway.new client_id:1134
+if ( ib = IB::Gateway.tws).present?
+  contracts = [  IB::Symbols::Futures.es,  IB::Symbols::Forex.gbpusd ]
+  # Subscribe to TickerPrice and TickerSize events.  The code passed in the block will
+  # be executed when a message of that type is received, with the received message as its
+  # argument. In this case, we just print out the tick.
+  ib.subscribe(:TickPrice, :TickSize, :TickString) do |msg|
+    puts contracts.find{|x| x.con_id == msg.ticker_id}.symbol + ": " + msg.to_human + "\t (press enter to cancel)"
+  end
+
+  # Now we actually request market data for the symbols we're interested in.
+  contracts.each do | contract|
+    contract.verify! 
+    ib.send_message :RequestMarketData, :id => contract.con_id, :contract => contract
+  end
+
+  STDIN.gets
+  puts "Cancelling market data subscription.."
+  contracts.each do | contract|
+    ib.send_message :CancelMarketData, :id => contract.con_id 
+  end
+  IB::Gateway.current.disconnect
+  puts "Disconnected!"
+else
+  puts 'No TWS'
+end
+```
+
+These informations gathered through `send_message :RequestMarketData` are related to `IB::Contract`, thus it seems natural to assign them directly.
 `IB::Contract` offers two link-possibilities: `:bars` and `misc`. 
 
 ### Assign snapshot-data to :bars association of IB::Contract 
