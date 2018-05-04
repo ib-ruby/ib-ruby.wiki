@@ -19,35 +19,27 @@ where items in `:ticklist` further specify the request (details in [messages/out
 ```
 The [example dir](https://github.com/ib-ruby/ib-ruby/blob/master/example/) contains a simple [market-data script](https://github.com/ib-ruby/ib-ruby/blob/master/example/market_data).
 
-Another approach using the gateway:
+A more condensed approach using the gateway:
 ```ruby
 require 'bundler/setup'
 require 'ib-gateway'
 IB::Gateway.new client_id:1134
 if ( ib = IB::Gateway.tws).present?
   contracts = [  IB::Symbols::Futures.es,  IB::Symbols::Forex.gbpusd ]
-
   ib.subscribe(:TickPrice, :TickSize, :TickString) do |msg|
     puts contracts.find{|x| x.con_id == msg.ticker_id}.symbol + ": " + msg.to_human + "\t (press enter to cancel)"
   end
-
   contracts.each do | contract|
     contract.verify! 
     ib.send_message :RequestMarketData, :id => contract.con_id, :contract => contract
   end
 
   STDIN.gets
-  puts "Cancelling market data subscription.."
-  contracts.each do | contract|
-    ib.send_message :CancelMarketData, :id => contract.con_id 
-  end
-  IB::Gateway.current.disconnect
-  puts "Disconnected!"
 else
   puts 'No TWS'
 end
 ```
-This small script follows exact the paradigm of **`ib-ruby`**. It sends messages and allocates the received information accordingly. Its not very _rubish_, though. 
+This small script follows exact the paradigm of **`ib-ruby`**. It sends messages and allocates the received information accordingly. Its not very _rubish_, though.
 
 The data gathered through `send_message :RequestMarketData` are related to `IB::Contract`. It seems natural to assign them directly. 
 `IB::Contract` offers two link-possibilities: `:bars` and `misc`, which offers a more sophisticated, object orientated solution.
