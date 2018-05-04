@@ -120,16 +120,3 @@ gathered data:
 T --> [{:tick_type=>68, :price=>0.0, :size=>0, :can_auto_execute=>0}, {:tick_type=>66, :price=>0.3204e2, :size=>3, :can_auto_execute=>0}, {:tick_type=>67, :price=>0.3225e2, :size=>2, :can_auto_execute=>0}, {:tick_type=>75, :price=>0.3206e2, :size=>0, :can_auto_execute=>0}, {:tick_type=>76, :price=>0.0, :size=>0, :can_auto_execute=>0}] 
 (...)
 ```
-### Store the Gathered Data
-The modified watchlist can be stored by
-```ruby
-> IB::Symbols::W1.store_collection
-```
-Next time, the Collection is allocated, the data are still present in `:bars`
-Before storing the data, one could consider to create a `IB::Bar`-Object and append this to the `:bars` association.
-
-If this is intended, the data could primarily stored in the `IB::Contract.misc`-Association and finally appended as `IB:Bar` to `:bars`
-
-
-
-
