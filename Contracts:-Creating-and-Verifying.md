@@ -16,7 +16,7 @@ To ease the process of verification of given contract-attributes, a handy »veri
 ```ruby
 > c = Stock.new symbol: "GE"
  => #<IB::Stock:0x00007fbb5c0d0b00 @attributes={:symbol=>"GE", :created_at=>2018-03-27 20:35:58 +0000, :con_id=>0, :right=>"", :exchange=>"SMART", :include_expired=>false, :sec_type=>"STK", :currency=>"USD"}> 
-> c.verify
+> c.verify!
 20:36:06.714 Got message 10 (IB::Messages::Incoming::ContractData)
 I, [2018-03-27T20:36:06.715554 #26888]  INFO -- : <Stock: GE USD>
 20:36:06.716 Got message 52 (IB::Messages::Incoming::ContractDataEnd)
@@ -27,11 +27,13 @@ I, [2018-03-27T20:36:06.716575 #26888]  INFO -- : <ContractDataEnd: request_id 4
 > c.con_id
  => 7516 
 ```
-Verify uses defaults defined  in the »contract_config«-file and sends a :RequestContractData-Message and updates the defined contract in place. 
+`IB::Contract.verify!` uses defaults defined  in the »contract_config«-file and sends a `:RequestContractData`-Message and updates the defined contract in place. 
+
+`IB::Contract.verify` just sends the `:RequestContractData`-Message and provides any TWS-Response to the provided block. The `IB::Contract` remains untouched. 
 
 ***
 
-**Contract#verify returns the number of detected contracts and modifies the contract-object**
+**Both – Contract.verify and Contract.verify! return the number of detected contracts**
 
 ***
 
@@ -53,33 +55,15 @@ Multiple Contracts are stored in _IB::Connection.current.received[:ContractData]
 Contract_verify returns the count of detected contracts in the IB-Database. This enables its use in an if-then-else-branch.
 ```ruby
 > softbank = IB::Stock.new symbol: 9984, currency: 'CHF' , primary_exchange:'EBS'
-> if softbank.verify
+> if softbank.verify!
 >    IB::Limit.order contract: softbank, action: :buy, price: buy_price , size: order_size 
 > else
 >    logger.error { "Contract #{softbank.to_human}: something is wrong or missing " }
 > end
 ```
-### Renewed usage of #verify
-If sufficient information is present in the IB::Contract-Object, verify does not query the TWS-Database. It instantly aborts (returning  '1' :true). The Object is unchanged. Essential attributes are:
- 
-  :con_id, :last_trading_day, :symbol, :contract_details
+## thread-safe Update of Contract-Information
+If needed  **`IB-Ruby`** provides a mutex encapsulated environment via [IB-Gateway](gateway).
 
-If these are present reassignments may lead to unexpected behavior. However #reset_attributes corrects that.
-```ruby
-> softbank = IB::Stock.new symbol: 9984, currency: 'JPY' 
- => #<IB::Stock:0x0000000003206d10 @attributes={:symbol=>"9984", :currency=>"JPY", :con_id=>0, :exchange=>"SMART", ... } 
-> softbank.verify     => 1 
-> softbank.con_id     => 14019490 
-> softbank.currency =  'EUR'
-> softbank.verify     => 1 
-> softbank.con_id     => 14019490    # unchanged
-> softbank.reset_attributes; softbank.currency = 'EUR' 
-> softbank.verify
-Not a valid Contract :: <Stock: 9984 EUR>
-```
-For further details using [Expiry-&-LastTradingDate](https://github.com/ib-ruby/ib-ruby/wiki/Contracts:-Using-Expiry-&-LastTradingDay) in option- and future contracts, please refer to the [wiki page](https://github.com/ib-ruby/ib-ruby/wiki/Contracts:-Using-Expiry-&-LastTradingDay).
-
-If the [Gateway](https://github.com/ib-ruby/ib-ruby/wiki/Gateway) is used, the _received_-Array is absent. Instead advisor.contracts can be used to store returned contracts. The array can accessed thread-safe, which is required due to the asynchronous behavior of the tws-server.
 
 ```
 > ge = Option.new symbol: 'GE', strike: 15, expiry: 201901
