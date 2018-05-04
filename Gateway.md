@@ -1,8 +1,28 @@
 __`IB::Gateway`__ stores requested data in an in-line database.
-
 Upon initialization, it detects active accounts and stores them in a thread safe array. 
 
-This is demonstrated by calling »`./gateway.rb`« in the »bin« directory
+## Access within a Script
+Just require `ib-gateway` instead of `ib-ruby`.
+
+Typical setup:
+```ruby
+require 'bundler/setup'
+require 'ib-gateway'
+
+TWS= 'tws:7496' # or 'localhost'  
+
+IB::Gateway.new host: TWS , client_id:1134
+
+if ( ib = IB::Gateway.tws).present?
+  (...)
+else
+  puts 'No TWS'
+end
+```
+## Interactive Shell
+
+
+Analogous to the [console](Console) script that enables experiments with `IB::Connection`  calling `./gateway.rb`« in the »bin« directory opens an interactive console with `IB::Gateway` preloaded.
 ```ruby
 -------------------- initialize --------------------
 Connected to server, version: 137,
