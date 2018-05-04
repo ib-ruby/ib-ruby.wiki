@@ -117,6 +117,7 @@ VZ data gathered
 (...)
 FINISHED
 gathered data:
-T --> [{:tick_type=>68, :price=>0.0, :size=>0, :can_auto_execute=>0}, {:tick_type=>66, :price=>0.3204e2, :size=>3, :can_auto_execute=>0}, {:tick_type=>67, :price=>0.3225e2, :size=>2, :can_auto_execute=>0}, {:tick_type=>75, :price=>0.3206e2, :size=>0, :can_auto_execute=>0}, {:tick_type=>76, :price=>0.0, :size=>0, :can_auto_execute=>0}] 
+T --> [{:tick_type=>66, :price=>0.3221e2, :size=>128, :can_auto_execute=>0}, {:tick_type=>67, :price=>0.3222e2, :size=>155, :can_auto_execute=>0}, {:tick_type=>68, :price=>0.3221e2, :size=>100, :can_auto_execute=>0}, {:tick_type=>72, :price=>0.3227e2, :size=>0, :can_auto_execute=>0}, {:tick_type=>73, :price=>0.3182e2, :size=>0, :can_auto_execute=>0}, {:tick_type=>74, :size=>53769}, {:tick_type=>75, :price=>0.3194e2, :size=>0, :can_auto_execute=>0}, {:tick_type=>76, :price=>0.0, :size=>0, :can_auto_execute=>0}] 
+VZ --> [{:tick_type=>66, :price=>0.4827e2, :size=>30, :can_auto_execute=>0}
 (...)
 ```
