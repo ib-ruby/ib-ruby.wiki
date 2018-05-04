@@ -26,14 +26,11 @@ require 'ib-gateway'
 IB::Gateway.new client_id:1134
 if ( ib = IB::Gateway.tws).present?
   contracts = [  IB::Symbols::Futures.es,  IB::Symbols::Forex.gbpusd ]
-  # Subscribe to TickerPrice and TickerSize events.  The code passed in the block will
-  # be executed when a message of that type is received, with the received message as its
-  # argument. In this case, we just print out the tick.
+
   ib.subscribe(:TickPrice, :TickSize, :TickString) do |msg|
     puts contracts.find{|x| x.con_id == msg.ticker_id}.symbol + ": " + msg.to_human + "\t (press enter to cancel)"
   end
 
-  # Now we actually request market data for the symbols we're interested in.
   contracts.each do | contract|
     contract.verify! 
     ib.send_message :RequestMarketData, :id => contract.con_id, :contract => contract
@@ -50,29 +47,16 @@ else
   puts 'No TWS'
 end
 ```
+This small script follows exact the paradigm of **`ib-ruby`**. It sends messages and allocates the received information accordingly. Its not very _rubish_, though. 
 
-These informations gathered through `send_message :RequestMarketData` are related to `IB::Contract`, thus it seems natural to assign them directly.
-`IB::Contract` offers two link-possibilities: `:bars` and `misc`. 
+The data gathered through `send_message :RequestMarketData` are related to `IB::Contract`. It seems natural to assign them directly. 
+`IB::Contract` offers two link-possibilities: `:bars` and `misc`, which offers a more sophisticated, object orientated solution.
+
 
 ### Assign snapshot-data to :bars association of IB::Contract 
 
-Lets create a watchlist and fetch all contracts
 
-```ruby
-def initialize_watchlist
-	IB::Symbols.allocate_collection :W1
-
-	# if the watchlist is empty, fill with appropiate stocks
-	# The stocks can be accessed via IB::Symbols::W1[0 ..9]
-	if IB::Symbols::W1.size.zero?
-		selected_stocks = ['T', 'VZ', 'BMY', 'DE', 'KO', 'CAT', 'FL', 'IBM', 'K','GE']	
-		selected_stocks.each_with_index do | symbol, i |
-			IB::Symbols::W1.add_contract i , IB::Stock.new( symbol: symbol )
-		end
-	end
-end 
-```
-Next extend `IB::Contract` with a method to assign the gathered data to the `:bars`-association
+Extend `IB::Contract` with a method to assign the gathered data to the `:bars`-association
 ```ruby
 module IB
     class Contract
@@ -106,24 +90,25 @@ module IB
 end # module
 
 ```
-Tie anything together:
+Call it with a list of contract-samples:
 
 ```
 require 'bundler/setup'
 require 'ib-gateway'
-
-initialize_watchlist
-IB::Gateway.new  get_account_data: false, client_id: client_id, port: port do |ib|
+  IB::Gateway.new  get_account_data: false, client_id: client_id, port: port do |ib|
     ib.subscribe(:Alert ) { |msg| puts msg.to_human }
-end
-
-threads = IB::Symbols::W1.map &:associate_ticdata  # == IB::Symbols::W1.map{|y| x.associate_ticdata} 
+  end
+  selected_stocks = []
+  ['T', 'VZ', 'BMY', 'DE', 'KO', 'CAT', 'FL', 'IBM', 'K','GE'].each do | stock |
+        IB::Stock.new( symbol: stock ).verify{| contract | selected_stocks << contract } 
+  end
+  threads = selected_stocks.map &:associate_ticdata 
 	
-threads.each &:join   # wait until all processes terminated
+  threads.each &:join   # wait until all processes terminated
 
 puts "FINISHED"
 puts "gathered data:"
-puts IB::Symbols::W1.map{|x| "#{x.symbol} --> #{x.bars.inspect} "}.join("\n")
+puts selected_stocks.map{|x| "#{x.symbol} --> #{x.bars.inspect} "}.join("\n")
 ```
 
 OUTPUT
