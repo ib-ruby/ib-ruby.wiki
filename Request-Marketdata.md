@@ -45,11 +45,8 @@ module IB
 		tws=  IB::Gateway.current.tws 		 # get the initialized ib-ruby instance
 		the_id =  nil
 		finalize= false
-		s_id = tws.subscribe(:TickSnapshotEnd) do |msg|
-			if msg.ticker_id == the_id 
-				finalize = true
-			end
-		end
+		s_id = tws.subscribe(:TickSnapshotEnd) { |msg|	finalize = true	if msg.ticker_id == the_id }
+				
 		sub_id = tws.subscribe(:TickPrice, :TickSize,  :TickGeneric) do |msg|
 			self.bars << msg.the_data if msg.ticker_id == the_id 
 			if bars.size >=4   # if no :SnapshotEnd message is detected, finish after 4 received items
