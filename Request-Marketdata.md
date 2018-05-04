@@ -61,7 +61,7 @@ module IB
 		# by firing the market data request
 		the_id = tws.send_message :RequestMarketData,  contract: self , snapshot: true 
 
-		#keep the application running until the request finished
+		#keep the method-call running until the request finished
 		Thread.new{ loop{ sleep 0.1; break if finalize }; tws.unsubscribe sub_id ; tws.unsubscribe s_id; puts "#{symbol} data gathered" } # method returns the (running) thread
 
 	end # def 
