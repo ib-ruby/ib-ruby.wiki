@@ -95,7 +95,7 @@ Call it with a list of contract-samples:
 ```ruby
 require 'bundler/setup'
 require 'ib-gateway'
-  IB::Gateway.new  get_account_data: false, client_id: client_id, port: port do |ib|
+  IB::Gateway.new  get_account_data: false, client_id: 1002, port: 4002 do |ib|
     ib.subscribe(:Alert ) { |msg| puts msg.to_human }
   end
   selected_stocks = []
