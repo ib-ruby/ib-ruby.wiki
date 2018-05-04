@@ -54,7 +54,7 @@ module IB
     class Contract
 	def associate_ticdata
 
-		tws=  IB::Gateway.current.tws 		 # get the initialized ib-ruby instance
+		tws=  IB::Gateway.tws 		 # get the initialized ib-ruby instance
 		the_id =  nil
 		finalize= false
 		s_id = tws.subscribe(:TickSnapshotEnd) { |msg|	finalize = true	if msg.ticker_id == the_id }
