@@ -92,7 +92,7 @@ end # module
 ```
 Call it with a list of contract-samples:
 
-```
+```ruby
 require 'bundler/setup'
 require 'ib-gateway'
   IB::Gateway.new  get_account_data: false, client_id: client_id, port: port do |ib|
