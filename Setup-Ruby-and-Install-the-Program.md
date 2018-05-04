@@ -43,6 +43,8 @@ Now, every script using
 ```
 require 'bundler/setup'
 require 'ib-ruby'
+## or
+require 'ib-gateway'
 ```
 can address the services of **`IB-Ruby`** 
 
