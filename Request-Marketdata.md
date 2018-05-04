@@ -39,7 +39,7 @@ end
 Next extend `IB::Contract` with a method to assign the gathered data to the `:bars`-association
 ```ruby
 module IB
-	class Contract
+    class Contract
 	def associate_ticdata
 
 		tws=  IB::Gateway.current.tws 		 # get the initialized ib-ruby instance
