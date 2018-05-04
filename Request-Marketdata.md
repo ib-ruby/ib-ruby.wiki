@@ -15,7 +15,7 @@ where items in `:ticklist` further specify the request (details in [messages/out
  411 - Realtime Historical Volatility            -> 58
 ```
 
-These informations are related to `IB::Contract`, thus it seem natural to assign them to it.
+These informations are related to `IB::Contract`, thus it seems natural to assign them to it.
 `IB::Contract` offers two link-possibilities: `:bars` and `misc`. 
 
 ### Assign snapshot-data to :bars association of IB::Contract 
