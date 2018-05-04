@@ -21,7 +21,7 @@ covers all options expiring in January 2019. When requested (either by `send_mes
 using the [#verify](https://github.com/ib-ruby/ib-ruby/wiki/Contracts:-Creating-and-Verifying) method of `IB::Contract` Call- and Put-options with a strike at 15$ are returned.
 
 ```ruby
-> ge_options = []; 
+> ge_options = [] 
 > IB::Option.new( symbol: 'GE', strike: 15, expiry: 201901).verify{|y| ge_options << y }
 > ge_options.to_human
  => ["<Option: GE 2019-01-18 call 15.0 SMART USD>", "<Option: GE 2019-01-18 put 15.0 SMART USD>"] 
@@ -38,7 +38,7 @@ When a new query should be based on a previous queried contract, `last_trading_d
 > g =  ge_options.first
 > g.reset_attributes
 > g.expiry = 201903    # a number or string is accepted
-> g.verify
+> g.verify!
 Not a valid Contract :: <Option: GE 201903 call 15.0 SMART USD> 
  => 0 
 ``` 
