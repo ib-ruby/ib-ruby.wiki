@@ -84,7 +84,7 @@ The returned threads are collected in an `Array`, then for each member `Thread.j
 > verified_symbols = []
 > Symbols::W1.map{|y| y.verify(thread: true){ |c| verified_symbols << c }}.each &:join
  => [#<Thread:0x00007f7388006100@/home/ubuntu/workspace/ib-ruby/lib/models/gw/contract.rb:186 dead>, #<Thread:0x00007f7388004eb8@/home/ubuntu/workspace/ib-ruby/lib/models/gw/contract.rb:186 dead>, #<Thread:0x0000000002bd3b78@/home/ubuntu/workspace/ib-ruby/lib/models/gw/contract.rb:186 dead>, #<Thread:0x0000000002bd24f8@/home/ubuntu/workspace/ib-ruby/lib/models/gw/contract.rb:186 dead>, #<Thread:0x0000000002bd1210@/home/ubuntu/workspace/ib-ruby/lib/models/gw/contract.rb:186 dead>, #<Thread:0x0000000002bcbf90@/home/ubuntu/workspace/ib-ruby/lib/models/gw/contract.rb:186 dead>, #<Thread:0x0000000002bcaa28@/home/ubuntu/workspace/ib-ruby/lib/models/gw/contract.rb:186 dead>, #<Thread:0x0000000002bc9470@/home/ubuntu/workspace/ib-ruby/lib/models/gw/contract.rb:186 dead>, #<Thread:0x0000000002bc7c38@/home/ubuntu/workspace/ib-ruby/lib/models/gw/contract.rb:186 dead>, #<Thread:0x0000000002bc64a0@/home/ubuntu/workspace/ib-ruby/lib/models/gw/contract.rb:186 dead>, #<Thread:0x0000000002bc4f60@/home/ubuntu/workspace/ib-ruby/lib/models/gw/contract.rb:186 dead>] 
-head :015 > puts verified_symbols.to_human
+> puts verified_symbols.to_human
 <Stock: T USD NYSE>
 <Stock: VZ USD NYSE>
 <Stock: KO USD NYSE>
