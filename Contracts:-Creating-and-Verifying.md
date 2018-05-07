@@ -14,37 +14,32 @@ One can never be sure, if provided attributes are still valid, either because th
 
 To ease the process of verification of given contract-attributes, a handy »verify« method is provided.
 ```ruby
-> c = Stock.new symbol: "GE"
- => #<IB::Stock:0x00007fbb5c0d0b00 @attributes={:symbol=>"GE", :created_at=>2018-03-27 20:35:58 +0000, :con_id=>0, :right=>"", :exchange=>"SMART", :include_expired=>false, :sec_type=>"STK", :currency=>"USD"}> 
-> c.verify!
-20:36:06.714 Got message 10 (IB::Messages::Incoming::ContractData)
-I, [2018-03-27T20:36:06.715554 #26888]  INFO -- : <Stock: GE USD>
-20:36:06.716 Got message 52 (IB::Messages::Incoming::ContractDataEnd)
-I, [2018-03-27T20:36:06.716575 #26888]  INFO -- : <ContractDataEnd: request_id 43 >
- => 1 
-> print c.to_human
-<Stock: GE USD>  
-> c.con_id
- => 7516 
+ > w =  IB::Symbols::Stocks.wfc
+ > w.con_id
+ => 0 
+ > w.verify!
+ => #<IB::Stock:0x0000000003ac2ad0 @attributes={:symbol=>"WFC", :exchange=>"NYSE", :currency=>"USD", :con_id=>10375, :right=>"", :include_expired=>false, :sec_type=>"STK", :last_trading_day=>"", :strike=>0.0, :local_symbol=>"WFC", :trading_class=>"WFC", :multiplier=>0, :primary_exchange=>"NYSE"}, @description="Wells Fargo", @contract_detail=# (...)}>> 
+head :002 > w.con_id
+ => 10375 
 ```
 `IB::Contract.verify!` uses defaults defined  in the »contract_config«-file and sends a `:RequestContractData`-Message and updates the defined contract in place. 
 
-`IB::Contract.verify` just sends the `:RequestContractData`-Message and provides any TWS-Response to the provided block. The `IB::Contract` remains untouched. 
+`IB::Contract.verify` just sends the `:RequestContractData`-Message and provides any TWS-Response to the provided block. The `IB::Contract`-Object remains untouched. 
+```ruby
+ > w = nil
+ > IB::Symbols::Stocks.wfc.verify{| c | w = c } 
+ => 1 
+ > w.to_human
+ => "<Stock: WFC USD NYSE NYSE>" 
+```
+`IB::Contract.verify` returns the number of processed Contracts.
 
-***
-
-**Both – Contract.verify and Contract.verify! return the number of detected contracts**
-
-***
-
-
-Multiple Contracts are stored in _IB::Connection.current.received[:ContractData]_  (if received is active) **and** are accessible in an optional block:
+If TWS returns multiple contracts, they are stored in _IB::Connection.current.received[:ContractData]_  (if received is active) **and** are accessible in the provided block:
 ```ruby
 > f =  Future.new symbol: 'DAX', expiry: 201806, exchange: 'DTB', currency: 'EUR'
  => #<IB::Future:0x00000000024d4020 @attributes={:symbol=>"DAX", :expiry=>"201806", :exchange=>"DTB", :currency=>"EUR", :created_at=>2018-03-27 20:48:34 +0000, :con_id=>0, :right=>"", :include_expired=>false, :sec_type=>"FUT"}> 
 > dax_futures = []
 > f.verify{|y| dax_futures << y}
-(...)
  => 2 
 > dax_futures.to_human
  => ["<Future: DAX  EUR>", "<Future: DAX  EUR>"] 
