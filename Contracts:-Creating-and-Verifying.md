@@ -62,7 +62,7 @@ The entries are processed sequentially. Its slow.
 
 `Contract.verify` has the ability, to fire the requests at once. It simply returns the receiver-threads. 
 
-Assuming, a [watchlist}(Watchlists) was setup
+Assuming, a [watchlist](Watchlists) was setup
 ```ruby
 > Symbols.allocate_collection :w1
 > puts Symbols::W1.map(&:to_human).join "\n"
