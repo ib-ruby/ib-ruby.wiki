@@ -56,19 +56,47 @@ Contract_verify returns the count of detected contracts in the IB-Database. This
 >    logger.error { "Contract #{softbank.to_human}: something is wrong or missing " }
 > end
 ```
-## thread-safe Update of Contract-Information
-If needed  **`IB-Ruby`** provides a mutex encapsulated environment via [IB-Gateway](gateway).
+## Concurrent verifying of IB::Contracts
+If a bunch of `IB::Contracts` should be verified, `verify!` can be called for each.
+The entries are processed sequentially. Its slow.
 
+`Contract.verify` has the ability, to fire the requests at once. It simply returns the receiver-threads. 
+
+Assuming, a [watchlist}(Watchlists) was setup
+```ruby
+> Symbols.allocate_collection :w1
+> puts Symbols::W1.map(&:to_human).join "\n"
+<Stock: T USD>
+<Stock: VZ USD>
+<Stock: BMY USD>
+<Stock: DE USD>
+<Stock: KO USD>
+<Stock: CAT USD>
+<Stock: FL USD>
+<Stock: IBM USD>
+<Stock: K USD>
+<Stock: GE USD>
+<Stock: RH USD>
+```
+To verify all `IB::Contracts` asynchronous, we use `Contract.cerify` with the parameter `thread: true`. 
+```ruby
+Symbols::W1.map{|y| y.verify(thread: true){ |c| verified_symbols << c }}.each &:join
+ => [#<Thread:0x00007f7388006100@/home/ubuntu/workspace/ib-ruby/lib/models/gw/contract.rb:186 dead>, #<Thread:0x00007f7388004eb8@/home/ubuntu/workspace/ib-ruby/lib/models/gw/contract.rb:186 dead>, #<Thread:0x0000000002bd3b78@/home/ubuntu/workspace/ib-ruby/lib/models/gw/contract.rb:186 dead>, #<Thread:0x0000000002bd24f8@/home/ubuntu/workspace/ib-ruby/lib/models/gw/contract.rb:186 dead>, #<Thread:0x0000000002bd1210@/home/ubuntu/workspace/ib-ruby/lib/models/gw/contract.rb:186 dead>, #<Thread:0x0000000002bcbf90@/home/ubuntu/workspace/ib-ruby/lib/models/gw/contract.rb:186 dead>, #<Thread:0x0000000002bcaa28@/home/ubuntu/workspace/ib-ruby/lib/models/gw/contract.rb:186 dead>, #<Thread:0x0000000002bc9470@/home/ubuntu/workspace/ib-ruby/lib/models/gw/contract.rb:186 dead>, #<Thread:0x0000000002bc7c38@/home/ubuntu/workspace/ib-ruby/lib/models/gw/contract.rb:186 dead>, #<Thread:0x0000000002bc64a0@/home/ubuntu/workspace/ib-ruby/lib/models/gw/contract.rb:186 dead>, #<Thread:0x0000000002bc4f60@/home/ubuntu/workspace/ib-ruby/lib/models/gw/contract.rb:186 dead>] 
+head :015 > puts verified_symbols.to_human
+<Stock: T USD NYSE>
+<Stock: VZ USD NYSE>
+<Stock: KO USD NYSE>
+<Stock: DE USD NYSE>
+<Stock: BMY USD NYSE>
+<Stock: FL USD NYSE>
+<Stock: IBM USD NYSE>
+<Stock: K USD NYSE>
+<Stock: CAT USD NYSE>
+<Stock: RH USD NYSE>
+<Stock: GE USD NYSE>
+ => nil 
 
 ```
-> ge = Option.new symbol: 'GE', strike: 15, expiry: 201901
-## thread safe approach
-> ge.verify{|y| G.for_selected_account(G.advisor){ |advisor| advisor.contracts.update_or_create y } }
-## not thread safe!
-> ge.verify{|y| G.advisor.contracts << y }
- => 2 
-> G.advisor.contracts.to_human
- => ["<Option: GE 2019-01-18 call 15.0 SMART USD>", "<Option: GE 2019-01-18 put 15.0 SMART USD>"] 
-```
+
 
 
