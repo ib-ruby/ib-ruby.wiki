@@ -28,13 +28,21 @@ Assuming the asset trades at 1043 $, `Enumerable#group_by` does the job
 **_Notice:_** If the reference price does not match to any strike provided, `group_by` creates two sub-arrays. Otherwise the strike matching the reference price is represented by a third sub_array, `0 => [ reference price ] `
 
 #### Create the relevant option-contracts and query for Greeks, Volatility and Price.
-First, create persistent [Watchlists](Watchlists) with incompletely defined `IB::Option`-Objects, acting as templates to query option-chains and their properties 
+First, create persistent [Watchlists](Watchlists) with incompletely defined `IB::Option`-Objects, acting as templates to query option-chains and their properties
 ```ruby
 > IB::Symbols.allocate_collection :google_itm
 > if IB::Symbols::GoogleItm.size.zero?
 >    itm.each_with_index do |strike, i| 
-         IB::Symbols::GoogleItm.add contract( i,  IB::Option.new( symbol =  contract.symbol, strike: strike,                                                              right: :put ) )
+         IB::Symbols::GoogleItm.add contract( i,  
+                  IB::Option.new( symbol =  contract.symbol, strike: strike, right: :put ))
+>    end                                          
 >  end 
+>
+> IB::Symbols::GoogleItm.map do | option_template |
+>     chain = []
+>     option_template.verify{| detected_option | chain << detected_option }
+>     chain.map
+
 
 
 ```
