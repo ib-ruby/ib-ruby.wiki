@@ -78,7 +78,7 @@ Assuming, a [watchlist](Watchlists) was setup
 <Stock: GE USD>
 <Stock: RH USD>
 ```
-To verify all `IB::Contracts` asynchronous, we use `Contract.verify` with the parameter `thread: true`. 
+To verify all `IB::Contracts` asynchronous, `Contract.verify` is called by passing the parameter `thread: true`. 
 ```ruby
 Symbols::W1.map{|y| y.verify(thread: true){ |c| verified_symbols << c }}.each &:join
  => [#<Thread:0x00007f7388006100@/home/ubuntu/workspace/ib-ruby/lib/models/gw/contract.rb:186 dead>, #<Thread:0x00007f7388004eb8@/home/ubuntu/workspace/ib-ruby/lib/models/gw/contract.rb:186 dead>, #<Thread:0x0000000002bd3b78@/home/ubuntu/workspace/ib-ruby/lib/models/gw/contract.rb:186 dead>, #<Thread:0x0000000002bd24f8@/home/ubuntu/workspace/ib-ruby/lib/models/gw/contract.rb:186 dead>, #<Thread:0x0000000002bd1210@/home/ubuntu/workspace/ib-ruby/lib/models/gw/contract.rb:186 dead>, #<Thread:0x0000000002bcbf90@/home/ubuntu/workspace/ib-ruby/lib/models/gw/contract.rb:186 dead>, #<Thread:0x0000000002bcaa28@/home/ubuntu/workspace/ib-ruby/lib/models/gw/contract.rb:186 dead>, #<Thread:0x0000000002bc9470@/home/ubuntu/workspace/ib-ruby/lib/models/gw/contract.rb:186 dead>, #<Thread:0x0000000002bc7c38@/home/ubuntu/workspace/ib-ruby/lib/models/gw/contract.rb:186 dead>, #<Thread:0x0000000002bc64a0@/home/ubuntu/workspace/ib-ruby/lib/models/gw/contract.rb:186 dead>, #<Thread:0x0000000002bc4f60@/home/ubuntu/workspace/ib-ruby/lib/models/gw/contract.rb:186 dead>] 
