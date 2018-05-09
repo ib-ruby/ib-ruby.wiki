@@ -32,7 +32,12 @@ By grouping around the atm_strike, _in the money_ and _out of the money_  are se
 >  otm = h[1][0..4]
    => [1045.0, 1047.5, 1050.0, 1052.5, 1055.0] 
 ```
-
+### Appropiate Expiries
+The response of `:RequestOptionChainDefinition` contains a collection of `:expiries`. They are provided as  `Date`-Objects. Its easy to filter monthly expiries. As the third friday appears in the range of 15 to 21:
+``` 
+> monthly_expirations = C.received[:OptionChainDefinition].last.expirations.find_all{|y| (15..21).include? y.day }
+[Fri, 18 May 2018, Fri, 15 Jun 2018, Fri, 20 Jul 2018, Fri, 17 Aug 2018, Fri, 21 Sep 2018, Fri, 21 Dec 2018, Fri, 18 Jan 2019, Fri, 21 Jun 2019, Fri, 17 Jan 2020]
+``` 
 
 .... to be continued
 
