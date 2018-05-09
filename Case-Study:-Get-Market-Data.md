@@ -76,7 +76,7 @@ The alternative approach  (if performed in the [interactive shell](Gateway), eve
 ```ruby
 > start = Time.now;
 > Symbols::W20.map{|x| x.market_price(thread: true)}.each( &:join);
-> puts "eclipsed Time: #{Time.now - start }"                      ==> eclipsed Time: 5.206946497
+> puts "eclipsed Time: #{Time.now - start }"         ==> eclipsed Time: 5.206946497
 ``` 
 Definitively an improvement!
 
