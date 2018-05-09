@@ -22,37 +22,45 @@ To discover the ATM-Option, just find the nearest value to the market price. Its
 
 ```
 ### In-The-Money and Out-of-The-Money Options
-By grouping around the atm_strike, _in the money_ and _out of the money_  are separated: 
+By grouping around the atm_strike, _above_market_price_ (amp) and  _below_market_price_ (bmp) are separated: 
 ```ruby
 >  h= C.received[:OptionChainDefinition].last.strikes.to_f.group_by{|e| e <=> atm_strike}
->  itm = h[-1][-5..-1].reverse
+>  bmp = h[-1][-5..-1].reverse
    => [1042.5, 1040.0, 1037.5, 1035.0, 1032.5] 
 >  atm = h[0] 
    => [1042.5]
->  otm = h[1][0..4]
+>  amp = h[1][0..4]
    => [1045.0, 1047.5, 1050.0, 1052.5, 1055.0] 
 ```
-### Appropiate Expiries
+### Appropriate Expiries
 The response of `:RequestOptionChainDefinition` contains a collection of `:expiries`. They are provided as  `Date`-Objects. Its easy to filter monthly expiries. As the third Friday appears in the day-range of 15 to 21:
 ``` 
 > monthly_expirations = C.received[:OptionChainDefinition].last.expirations.find_all{|y| (15..21).include? y.day }
 [Fri, 18 May 2018, Fri, 15 Jun 2018, Fri, 20 Jul 2018, Fri, 17 Aug 2018, Fri, 21 Sep 2018, Fri, 21 Dec 2018, Fri, 18 Jan 2019, Fri, 21 Jun 2019, Fri, 17 Jan 2020]
 ``` 
-Then Options are build with
+A proper representation would be
+> in_the_money = { :put =>  { strike1 => IB::Option, strike2 => IB::Option ... } }
+>                { :call => { strike1 => IB::Option, strike2 => IB::Option ... } }
+
+Its constructed by this small lambda
 ```ruby
-> certified_option_chain = -> ( schema ) do
-        schema.map do | strike |
-             monthly_expirations.map do | l_t_d |
-                  [ :put, :call ].map do | right |
-                       IB::Option.new( symbol: 'GOOG', last_trading_day: l_t_d, strike: strike, right: right ).verify!
-                  end
-             end
-        end.flatten.compact  # remove all invalid options (verify! returns nil if contract is not found)
-   end
+>  certified_option_chain = -> ( schema, right ) do
+ 	Hash[ schema.map do | strike |
+        	[  strike ,   monthly_expirations.map do | l_t_d |
+                    IB::Option.new( symbol: 'GOOG', last_trading_day: l_t_d, strike: strike, right: right ).verify!
+             	  end.flatten.compact ] # remove all invalid options (verify! returns nil if contract is not found)
+                                        # Array: [strike -> Option] prepares for the correct conversion to a Hash
+         end  ]                         # by Hash[ ]
+    end
 
->  itm_options = certified_option_chain[ itm ]
->  otm_options = certified_option_chain[ otm ] 
-
+>  in_the_money = { :put => certified_option_chain[ amp , :put], :call => certified_option_chain[ bmp, :call ] }
+>  out_of_the_money = { :put => certified_option_chain[ bmp, :put ], :call => certified_option_chain[ amp, :call ] } 
+>  out_of_the_money[:call].keys.to_f
+   => [1045.0, 1047.5, 1050.0, 1052.5, 1055.0] 
+>  out_of_the_money[:put][1040.to_f].last_trading_day
+   => ["2018-05-18", "2018-06-15", "2018-07-20", "2018-08-17", "2018-09-21", "2018-12-21", "2019-01-18", "2019-06-21",      "2020-01-17"] 
+>  out_of_the_money[:put][1040.to_f].to_human
+ => ["<Option: GOOG 20180518 put 1040.0 SMART USD>", "<Option: GOOG 20180615 put 1040.0 SMART USD>", "<Option: GOOG 20180720 put 1040.0 SMART USD>", "<Option: GOOG 20180817 put 1040.0 SMART USD>", "<Option: GOOG 20180921 put 1040.0 SMART USD>", "<Option: GOOG 20181221 put 1040.0 SMART USD>", "<Option: GOOG 20190118 put 1040.0 SMART USD>", "<Option: GOOG 20190621 put 1040.0 SMART USD>", "<Option: GOOG 20200117 put 1040.0 SMART USD>"]
 ```
 .... to be continued
 
