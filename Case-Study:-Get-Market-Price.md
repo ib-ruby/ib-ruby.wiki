@@ -62,8 +62,8 @@ The purpose is to get actual market data for several `IB::Contracts`. The method
 
 Effectively, `IB::Contract.market_price` **adds** the gathered price to the `IB::Contract.misc`, which is an `Array`. 
 
-## Asynchronous Access to Market Data
-Because the `IB::Symbols-Enumerator` yields `IB::Contracts` it just possible to fetch market prices sequentially by traversing though the elements of the Enumerator 
+## Sequential Access to Market Prices
+Because `IB::Symbols-Enumerator` yields `IB::Contracts` its just possible to fetch market prices sequentially by traversing though the elements of the Enumerator 
 
 ```ruby
 > IB::Symbols::W20.each &:market_data
@@ -72,7 +72,7 @@ Because the `IB::Symbols-Enumerator` yields `IB::Contracts` it just possible to 
   
 ```
 In an experiment, it took **105 seconds**  to fetch the data for just 19  `IB::Contracts`
-
+## Asynchronous Access 
 The alternative approach  (if performed in the [interactive shell](Gateway), everything goes in one line)
 ```ruby
 > start = Time.now;
