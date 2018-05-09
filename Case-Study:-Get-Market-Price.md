@@ -86,7 +86,7 @@ Definitively an improvement!
 ## Maximum: 50 Requests per Second
 Everything hat its limit. The asynchronous request of market data is limited to 50 requests per second. If more requests are transmitted, the connection is terminated (Error 100). 
 
-To avoid this, bigger trunks of  `IB::Contracts` have to be splitted.
+To avoid this, bigger trunks of  `IB::Contracts` have to be split.
 
 `IB::Symbols watchlists` are split by `bunch( size, delay ){|x| _perform operation on data piece_} `.
 
