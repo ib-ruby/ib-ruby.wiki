@@ -10,7 +10,7 @@ How to extend this to larger collections?
 > symbols.each_with_index{ |s , i| IB::Symbols::W20.add_contract i,  IB::Stock.new( symbol: s ) }
 > IB::Symbols::W20.size                                                     => 19
 ```
-As documented in [Request MarketData](Request-Marketdata), its just a matter of sending a `:RequestMarketData'-Message and subsequently receive `:TickData` Messages and connect them to the `IB::Contract`. 
+As documented in [Request MarketData](Request-Marketdata), its just a matter of sending a `:RequestMarketData`-Message and subsequently receive `:TickData` Messages and connect them to the `IB::Contract`. 
 
 ## IB::Contract.market_price
 This method does the job:
