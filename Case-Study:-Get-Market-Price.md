@@ -19,9 +19,9 @@ module IB
 	class Contract
 	def market_price delayed:  true, thread: false
 
-		tws=  Connection.current 		 # get the initialized ib-ruby instance
+		tws =  Connection.current 		 # get the initialized ib-ruby instance
 		the_id =  nil
-		finalize= false
+		finalize = false
 		#  switch to delayed data
 		tws.send_message :RequestMarketDataType, :market_data_type => :delayed if delayed
 		s_id = tws.subscribe(:TickSnapshotEnd) { |msg|	finalize = true	if msg.ticker_id == the_id }
