@@ -101,3 +101,6 @@ Assuming  `IB::Symbols::W500` holds about 500 `IB::Stocks` then
 ```
 requests all symbols in _bunches_ of 45 pieces, waits for 1 second between the asynchronous calls. Everything is performed in background. Some experiments revealed, that a delay of 7 seconds is sufficient to finish all requests. Due to unlisted symbols the output displays some missing data. 
 
+To determine, if all requests are performed, 
+* `TickSnapshotEnd'-Messages and `Contact-NOT-Found'-`Alert`-Messages can simply be count and compared to the size of the watchlist.
+* use controll features of the lightweight [thread](https://github.com/meh/ruby-thread)-  or the fully featured [concurrent-ruby](https://github.com/ruby-concurrency/concurrent-ruby)-gem.
