@@ -21,9 +21,8 @@ To discover the ATM-Option, just find the nearest value to the market price. Its
 > atm_options.verify{|x| puts x.to_human }   => <Option: GOOG 20180601 call 1042.5 SMART USD> <Option: GOOG 20180601 put 1042.5 SMART USD> <Option: GOOG 20180608 call 1042.5 SMART USD> <Option: GOOG 20180608 put 1042.5 SMART USD> <Option: GOOG 20180622 call 1042.5 SMART USD> <Option: GOOG 20180622 put 1042.5 SMART USD>
 
 ```
+### In-The-Money and Out-of-The-Money Options
 By grouping around the atm_strike, _in the money_ and _out of the money_  are separated: 
-
-
 ```ruby
 >  h= C.received[:OptionChainDefinition].last.strikes.to_f.group_by{|e| e <=> atm_strike}
 >  itm = h[-1][-5..-1].reverse
