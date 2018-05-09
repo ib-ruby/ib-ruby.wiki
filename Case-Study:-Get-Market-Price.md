@@ -73,7 +73,9 @@ Because `IB::Symbols-Enumerator` yields `IB::Contracts` its just possible to fet
 ```
 In an experiment, it took **105 seconds**  to fetch the data for just 19  `IB::Contracts`
 ## Asynchronous Access 
-The alternative approach  (if performed in the [interactive shell](Gateway), everything goes in one line)
+The alternative approach 
+
+ (if performed in the [interactive shell](Gateway), everything goes in one line)
 ```ruby
 > start = Time.now;
 > Symbols::W20.map{|x| x.market_price(thread: true)}.each( &:join);
