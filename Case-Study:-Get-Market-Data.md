@@ -1,4 +1,4 @@
-Assuming, a watchlist `W1` containing 19 single stocks exists.
+Assuming, a watchlist `W20` containing 19 single stocks exists.
 
 How to assign market data to each of the contract?
 
