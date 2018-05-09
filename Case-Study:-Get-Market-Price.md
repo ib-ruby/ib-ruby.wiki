@@ -103,4 +103,4 @@ requests all symbols in _bunches_ of 45 pieces, waits for 1 second between the a
 
 To determine, if all requests are performed, 
 * `TickSnapshotEnd'-Messages and `Contact-NOT-Found'-`Alert`-Messages can simply be count and compared to the size of the watchlist.
-* use controll features of the lightweight [thread](https://github.com/meh/ruby-thread)-  or the fully featured [concurrent-ruby](https://github.com/ruby-concurrency/concurrent-ruby)-gem.
+* controlling features of the lightweight [thread](https://github.com/meh/ruby-thread)-  or the fully featured [concurrent-ruby](https://github.com/ruby-concurrency/concurrent-ruby)-gem can be used.
