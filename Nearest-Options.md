@@ -16,7 +16,7 @@ The key is to fire a `:RequestOptionChainDefinition' message. Let's work it out 
 To discover the AtTheMoney-Option, just find the nearest value to the market price. Its assumed to be 1043 $.
 ```ruby
 > atm_strike = C.received[:OptionChainDefinition].last.strikes.min_by { |x| (x - 1043).abs }
-  => 0.10425e4  ( 1042.5 )  
+  => 0.10425e4  #( 1042.5 )  
 ```
 By grouping around the atm_strike, _in the money_ and _out of the money_  are separated: 
 
