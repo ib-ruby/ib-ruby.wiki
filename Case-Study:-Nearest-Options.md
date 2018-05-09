@@ -47,7 +47,7 @@ Then Options are build with
                        IB::Option.new( symbol: 'GOOG', last_trading_day: l_t_d, strike: strike, right: right ).verify!
                   end
              end
-        end.flatten.delete_if{|x| x.con_id.to_f.zero? }
+        end.flatten.compact  # remove all invalid options (verify! returns nil if contract is not found)
    end
 
 >  itm_options = certified_option_chain[ itm ]
