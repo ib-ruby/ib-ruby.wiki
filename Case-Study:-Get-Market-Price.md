@@ -63,7 +63,7 @@ The purpose is to get actual market data for several `IB::Contracts`. The method
 Effectively, `IB::Contract.market_price` **adds** the gathered price to the `IB::Contract.misc`, which is an `Array`. 
 
 ## Asynchronous Access to Market Data
-Its almost possible to fetch market prices sequentially i.e 
+Because the `IB::Symbols-Enumerator` yields `IB::Contracts` it just possible to fetch market prices sequentially by traversing though the elements of the Enumerator 
 
 ```ruby
 > IB::Symbols::W20.each &:market_data
