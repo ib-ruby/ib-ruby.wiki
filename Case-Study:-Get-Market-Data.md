@@ -1,6 +1,7 @@
 Assuming, a watchlist `W20` containing 19 single stocks exists.
 
-How to assign market data to each of the contract?
+How to assign effectively market data to each of the contract?
+How to extend this to larger collections of contracts?
 
 ## Creating the [Watchlist](Watchlists)
 ```ruby
