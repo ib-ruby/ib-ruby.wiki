@@ -42,7 +42,11 @@ A proper representation would be
 > in_the_money = { :put =>  { strike1 => IB::Option, strike2 => IB::Option ... } }
 >                { :call => { strike1 => IB::Option, strike2 => IB::Option ... } }
 
-Its constructed by this small lambda
+Thus its possible to access the options by
+> in_the_money[:put][1040]  ==> should return a list of Options with different expiries
+> in_the_money[:call].keys  ==> should return a list of strikes
+
+This is constructed by a small lambda
 ```ruby
 >  certified_option_chain = -> ( schema, right ) do
  	Hash[ schema.map do | strike |
@@ -55,6 +59,7 @@ Its constructed by this small lambda
 
 >  in_the_money = { :put => certified_option_chain[ amp , :put], :call => certified_option_chain[ bmp, :call ] }
 >  out_of_the_money = { :put => certified_option_chain[ bmp, :put ], :call => certified_option_chain[ amp, :call ] } 
+
 >  out_of_the_money[:call].keys.to_f
    => [1045.0, 1047.5, 1050.0, 1052.5, 1055.0] 
 >  out_of_the_money[:put][1040.to_f].last_trading_day
@@ -62,5 +67,7 @@ Its constructed by this small lambda
 >  out_of_the_money[:put][1040.to_f].to_human
  => ["<Option: GOOG 20180518 put 1040.0 SMART USD>", "<Option: GOOG 20180615 put 1040.0 SMART USD>", "<Option: GOOG 20180720 put 1040.0 SMART USD>", "<Option: GOOG 20180817 put 1040.0 SMART USD>", "<Option: GOOG 20180921 put 1040.0 SMART USD>", "<Option: GOOG 20181221 put 1040.0 SMART USD>", "<Option: GOOG 20190118 put 1040.0 SMART USD>", "<Option: GOOG 20190621 put 1040.0 SMART USD>", "<Option: GOOG 20200117 put 1040.0 SMART USD>"]
 ```
+**_Notice:_** If the key of a hash is numeric, it can be addressed by Hash[number.to_f] or  Hash[number.to_d], depending on the numeric format of the key.
+
 .... to be continued
 
