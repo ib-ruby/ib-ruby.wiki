@@ -33,24 +33,6 @@ By grouping around the atm_strike, _in the money_ and _out of the money_  are se
    => [1045.0, 1047.5, 1050.0, 1052.5, 1055.0] 
 ```
 
-#### Create the relevant option-contracts and query for Greeks, Volatility and Price.
-First, create persistent [Watchlists](Watchlists) with incompletely defined `IB::Option`-Objects, acting as templates to query option-chains and their properties
-```ruby
-> IB::Symbols.allocate_collection :google_itm
-> if IB::Symbols::GoogleItm.size.zero?
->    itm.each_with_index do |strike, i| 
-         IB::Symbols::GoogleItm.add contract( i,  
-                  IB::Option.new( symbol =  contract.symbol, strike: strike, right: :put ))
->    end                                          
->  end 
->
-> IB::Symbols::GoogleItm.map do | option_template |
->     chain = []
->     option_template.verify{| detected_option | chain << detected_option }
->     chain.map
 
-
-
-```
 .... to be continued
 
