@@ -17,8 +17,8 @@ To discover the ATM-Option, just find the nearest value to the market price. Its
 ```ruby
 > atm_strike = C.received[:OptionChainDefinition].last.strikes.min_by { |x| (x - 1043).abs }
   => 0.10425e4  #( 1042.5 )  
-> atm_options =  IB::Option.new symbol: 'GOOG', strike: atm_strike, expiry: IB::Symbols::Futures.next_expiry 
-> atm_options.verify{|x| puts x.to_human }   => <Option: GOOG 20180601 call 1042.5 SMART USD> <Option: GOOG 20180601 put 1042.5 SMART USD> <Option: GOOG 20180608 call 1042.5 SMART USD> <Option: GOOG 20180608 put 1042.5 SMART USD> <Option: GOOG 20180622 call 1042.5 SMART USD> <Option: GOOG 20180622 put 1042.5 SMART USD>
+> atm_option =  IB::Option.new symbol: 'GOOG', strike: atm_strike, expiry: IB::Symbols::Futures.next_expiry 
+> atm_option.verify{|x| puts x.to_human }   => <Option: GOOG 20180601 call 1042.5 SMART USD> <Option: GOOG 20180601 put 1042.5 SMART USD> <Option: GOOG 20180608 call 1042.5 SMART USD> <Option: GOOG 20180608 put 1042.5 SMART USD> <Option: GOOG 20180622 call 1042.5 SMART USD> <Option: GOOG 20180622 put 1042.5 SMART USD>
 
 ```
 ### In-The-Money and Out-of-The-Money Options
@@ -38,6 +38,21 @@ The response of `:RequestOptionChainDefinition` contains a collection of `:expir
 > monthly_expirations = C.received[:OptionChainDefinition].last.expirations.find_all{|y| (15..21).include? y.day }
 [Fri, 18 May 2018, Fri, 15 Jun 2018, Fri, 20 Jul 2018, Fri, 17 Aug 2018, Fri, 21 Sep 2018, Fri, 21 Dec 2018, Fri, 18 Jan 2019, Fri, 21 Jun 2019, Fri, 17 Jan 2020]
 ``` 
+Then Options are build with
+```ruby
+> certified_option_chain = -> ( schema ) do
+        schema.map do | strike |
+             monthly_expirations.map do | l_t_d |
+                  [ :put, :call ].map do | right |
+                       IB::Option.new( symbol: 'GOOG', last_trading_day: l_t_d, strike: strike, right: right ).verify!
+                  end
+             end
+        end.flatten.delete_if{|x| x.con_id.to_f.zero? }
+   end
 
+>  itm_options = certified_option_chain[ itm ]
+>  otm_options = certified_option_chain[ otm ] 
+
+```
 .... to be continued
 
