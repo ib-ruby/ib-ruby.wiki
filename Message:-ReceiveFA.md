@@ -13,7 +13,7 @@ Upon receiving the message, `IB::Account`-Objects are initialized
 > zz.accounts.map &:class
  => [IB::Account, IB::Account, IB::Account]
 ```
-Unless Aliases are set, the account number is returned.
+
 Its easy to extract informations 
 ```ruby
 > zz.accounts.print_type
@@ -21,3 +21,4 @@ Its easy to extract informations
 > zz.accounts.alias
  => ["DF167347", "DU167348", "DU167349"] 
 ```
+Unless Aliases are set, the account number is returned.
