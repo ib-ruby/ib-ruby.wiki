@@ -14,5 +14,5 @@
 * Case Studies
   * [Financial Advisor](ReceiveFA)
   * [Marketdata](Request-Marketdata)
-  * [Market Price](Case-Study:-Get-Market-Price)
+  * [Market Price](Case-Study%3A-Get-Market-Price)
   * [Nearest Options](Case-Study%3A-Nearest-Options)
