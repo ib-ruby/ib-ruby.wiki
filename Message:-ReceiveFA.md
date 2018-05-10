@@ -1,4 +1,4 @@
-In the [Console](Console)  every response from the TWS is stored in `C.received'. After sending 
+In the [Console](Console)  every response from the TWS is stored in `C.received`. After sending 
 ```ruby
 > C.send_message :RequestFA, fa_data_type: 3
 ```
