@@ -48,14 +48,14 @@ Thus its possible to access the options by
 
 This is constructed by a small lambda
 ```ruby
->  certified_option_chain = -> ( schema, right ) do
- 	Hash[ schema.map do | strike |
-        	[  strike ,   monthly_expirations.map do | l_t_d |
-                    IB::Option.new( symbol: 'GOOG', last_trading_day: l_t_d, strike: strike, right: right ).verify!
-             	  end.flatten.compact ] # remove all invalid options (verify! returns nil if contract is not found)
-                                        # Array: [strike -> Option] prepares for the correct conversion to a Hash
-         end  ]                         # by Hash[ ]
-    end
+> certified_option_chain = -> ( schema, right ) do
+	Hash[ schema.map do | strike |
+		[  strike ,   monthly_expirations.map do | l_t_d |
+		IB::Option.new( symbol: 'GOOG', last_trading_day: l_t_d, strike: strike, right: right ).verify!
+	end.flatten.compact ] # remove all invalid options (verify! returns nil if contract is not found)
+		              # Array: [strike -> Option] prepares for the correct conversion to a Hash
+	end  ]                # by Hash[ ]
+  end
 
 >  in_the_money = { :put => certified_option_chain[ amp , :put], :call => certified_option_chain[ bmp, :call ] }
 >  out_of_the_money = { :put => certified_option_chain[ bmp, :put ], :call => certified_option_chain[ amp, :call ] } 
