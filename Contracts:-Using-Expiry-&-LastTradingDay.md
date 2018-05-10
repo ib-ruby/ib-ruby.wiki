@@ -1,6 +1,6 @@
 Since TWS version 950 _last_trading_day_ is used instead of _expiry_. [IB-Release Notes](https://www.interactivebrokers.com/en/index.php?f=13983). _real_expiration_date_ was added to contract-records.
 
-IB-Ruby still uses `expiry` to query Options and Futures. However, the  `last_trading_day` directive is supported as well. `expiry` is addressed via `YYYYMMDD`, either as String or as Integer. `last_trading_day` is the String-representation of a `Date`-Object: `"YYYY-MM-DD"`. 
+**`IB-Ruby`** still uses `expiry` to query Options and Futures. However, the  `last_trading_day` directive is supported as well. `expiry` is addressed via `YYYYMMDD`, either as String or as Integer. `last_trading_day` is the String-representation of a `Date`-Object: `"YYYY-MM-DD"`. 
 
 ```ruby
 > the_contract = IB::Symbols::Options.spy75
