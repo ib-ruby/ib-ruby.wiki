@@ -6,7 +6,7 @@ Since TWS version 950 _last_trading_day_ is used instead of _expiry_. [IB-Releas
 > the_contract = IB::Symbols::Options.spy75
 > the_contract.to_human                    => "<Option: SPY 201806 put 75.0 SMART USD>" 
 > the_contract.last_trading_day            => "" 
-> the_contract.verify                      => 1
+> the_contract.verify!                     
 > the_contract.last_trading_day            => "2018-06-15"
 
 > spy =  IB::Option.new symbol: 'SPY', last_trading_day: "2018-06-15", right: :put, strike: 75
