@@ -12,7 +12,7 @@
   * [Expiry & LastTradingDay](Contracts%3A-Using-Expiry-%26-LastTradingDay)
   * [Create & Verify](Contracts%3A-Creating-and-Verifying)
 * Case Studies
-  * [Financial Advisor](ReceiveFA)
+  * [Financial Advisor](Message%3A-ReceiveFA)
   * [Marketdata](Request-Marketdata)
   * [Market Price](Case-Study%3A-Get-Market-Price)
   * [Nearest Options](Case-Study%3A-Nearest-Options)
