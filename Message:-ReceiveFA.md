@@ -1,8 +1,8 @@
-After sending 
+In the [Console](Console)  every response from the TWS is stored in `C.received'. After sending 
 ```ruby
 > C.send_message :RequestFA, fa_data_type: 3
 ```
-in the [Console](https://github.com/ib-ruby/ib-ruby/wiki/Console) an _IB::Message::Incoming::ReceiveFA_ message-object is received, which lists the managed accounts and their alias-names  (see example/fa_accounts).
+an _IB::Message::Incoming::ReceiveFA_ message-object is present, which lists the managed accounts and their alias-names  (see example/fa_accounts).
 ```ruby
 > zz = C.received[:ReceiveFA].first
 > zz.to_human
