@@ -62,7 +62,7 @@ Its easily build using a small lambda-helper
 A similar one is needed to sort by expiry.
 ## Contract.otm_option & itm_option
 Anything is tied together in `Contract.option_chain` (available in the gateway-application). Its queried 
-through 'Contract.itm_options( count: n, right: {:put|:call}, ref_price: {n | :request}, sort: { :strike | :expiry}` 
+through `Contract.itm_options( count: n, right: {:put|:call}, ref_price: {n | :request}, sort: { :strike | :expiry}` 
 and `Contract.otm_options (same parameters)`
 ```ruby 
  > goog =  IB::Stock.new symbol: 'GOOG'
