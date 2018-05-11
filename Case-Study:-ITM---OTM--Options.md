@@ -33,41 +33,48 @@ By grouping around the atm_strike, _above_market_price_ (amp) and  _below_market
    => [1045.0, 1047.5, 1050.0, 1052.5, 1055.0] 
 ```
 #### Appropriate Expiries
-The response of `:RequestOptionChainDefinition` contains a collection of `:expiries`. They are provided as  `Date`-Objects. Its easy to filter monthly expiries. As the third Friday appears in the day-range of 15 to 21:
+The response of `:RequestOptionChainDefinition` contains a collection of `:expirations`. They are provided as  `Date`-Objects. Its easy to filter monthly expiries. As the third Friday appears in the day-range of 15 to 21:
 ``` 
 > monthly_expirations = C.received[:OptionChainDefinition].last.expirations.find_all{|y| (15..21).include? y.day }
 [Fri, 18 May 2018, Fri, 15 Jun 2018, Fri, 20 Jul 2018, Fri, 17 Aug 2018, Fri, 21 Sep 2018, Fri, 21 Dec 2018, Fri, 18 Jan 2019, Fri, 21 Jun 2019, Fri, 17 Jan 2020]
 ``` 
 A proper representation would be
-> in_the_money = { :put =>  { strike1 => IB::Option, strike2 => IB::Option ... } }
->                { :call => { strike1 => IB::Option, strike2 => IB::Option ... } }
-
-Thus its possible to access the options by
-> in_the_money[:put][1040]  ==> should return a list of Options with different expiries
-> in_the_money[:call].keys  ==> should return a list of strikes
-
-This is constructed by a small lambda
 ```ruby
-> certified_option_chain = -> ( schema, right ) do
-	Hash[ schema.map do | strike |
+> itm = Contract.itm_options( right: :put, sort: :strike) 
+                       => {  strike1 => [ list of IB::Options with different expiries ],
+                             strike2 => [ list if IB::Option ... ] , .. }
+> otm = Contract.otm_options( right: :call, sort: :expiry) 
+                       => {  expiry1 => [ list of IB::Options with different strikes ], 
+                             expiry2 => [list of IB::Options ... ] ... } 
+```
+
+Its easily build using a small lambda-helper
+```ruby
+> option_chain = -> ( schema ) do
+	Hash[ schema.map do | strike, right |
 		[  strike ,   monthly_expirations.map do | l_t_d |
-		IB::Option.new( symbol: 'GOOG', last_trading_day: l_t_d, strike: strike, right: right ).verify!
+		IB::Option.new( symbol: 'GOOG', last_trading_day: l_t_d, strike: strike, right: right )
 	end.flatten.compact ] # remove all invalid options (verify! returns nil if contract is not found)
 		              # Array: [strike -> Option] prepares for the correct conversion to a Hash
 	end  ]                # by Hash[ ]
   end
-
->  in_the_money = { :put => certified_option_chain[ amp , :put], :call => certified_option_chain[ bmp, :call ] }
->  out_of_the_money = { :put => certified_option_chain[ bmp, :put ], :call => certified_option_chain[ amp, :call ] } 
-
->  out_of_the_money[:call].keys.to_f
-   => [1045.0, 1047.5, 1050.0, 1052.5, 1055.0] 
->  out_of_the_money[:put][1040.to_f].last_trading_day
-   => ["2018-05-18", "2018-06-15", "2018-07-20", "2018-08-17", "2018-09-21", "2018-12-21", "2019-01-18", "2019-06-21",      "2020-01-17"] 
->  out_of_the_money[:put][1040.to_f].to_human
- => ["<Option: GOOG 20180518 put 1040.0 SMART USD>", "<Option: GOOG 20180615 put 1040.0 SMART USD>", "<Option: GOOG 20180720 put 1040.0 SMART USD>", "<Option: GOOG 20180817 put 1040.0 SMART USD>", "<Option: GOOG 20180921 put 1040.0 SMART USD>", "<Option: GOOG 20181221 put 1040.0 SMART USD>", "<Option: GOOG 20190118 put 1040.0 SMART USD>", "<Option: GOOG 20190621 put 1040.0 SMART USD>", "<Option: GOOG 20200117 put 1040.0 SMART USD>"]
 ```
-**_Notice:_** If the key of a hash is numeric, it can be addressed by Hash[number.to_f] or  Hash[number.to_d], depending on the numeric format of the key.
+A similar one is needed to sort by expiry.
 
-.... to be continued
+Anything is tied together in `Contract.option_chain` (available in the gateway-application). Its queried 
+through 'Contract.itm_options( count: n, right: {:put|:call}, ref_price: {n | :request}, sort: { :strike | :expiry}` 
+and `Contract.otm_options (same parameters)`
+```ruby 
+ > goog =  IB::Stock.new symbol: 'GOOG'
+ > itm =  goog.itm_options
+ > itm.keys.to_f
+ => [1097.5, 1100.0, 1102.5, 1105.0, 1107.5, 1110.0, 1112.5] # these are the itm strikes
+ > itm[1100.to_d].last_trading_day  
+ => ["2018-05-18", "2018-06-15", "2018-07-20", "2018-08-17", "2018-09-21", "2018-12-21", "2019-01-18", "2019-06-21",
+ > itm[1100.to_d].map{|c| c.market_price(thread: true)}.each( &:join) 
+ > itm[1100.to_d].map{ |c| c.misc.last.to_f}
+ => [6.875, 13.2, 18.75, 24.725, 27.85, 35.85, 37.275, 48.25, 58.1] 
+
+```
+
 
