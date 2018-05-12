@@ -15,4 +15,4 @@
   * [Financial Advisor](Message%3A-ReceiveFA)
   * [Marketdata](Request-Marketdata)
   * [Market Price](Case-Study%3A-Get-Market-Price)
-  * [Nearest Options](Case-Study%3A-Nearest-Options)
+  * [ITM & OTM Options](ITM--%26---OTM--Options)
