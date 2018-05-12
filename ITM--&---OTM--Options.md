@@ -1,7 +1,7 @@
 Its a most common request: Display five in-the-money- and five out-of-the-money options and their properties. 
 
 #### Query for a List of available Strikes
-The key is to fire a `:RequestOptionChainDefinition' message. Let's work it out in the [console](Console):
+The key is to fire a `:RequestOptionChainDefinition` message. Let's work it out in the [console](Console):
 ``` ruby
 > contract= IB::Stock.new symbol: 'GOOG'
 > contract.verify!
