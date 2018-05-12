@@ -76,5 +76,5 @@ and `Contract.otm_options (same parameters)`
  => [6.875, 13.2, 18.75, 24.725, 27.85, 35.85, 37.275, 48.25, 58.1] 
 
 ```
-
+To investigate further, take a look to the [volatility-research example](https://github.com/ib-ruby/ib-ruby/blob/master/example/volatility_research).
 
