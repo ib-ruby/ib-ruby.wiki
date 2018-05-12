@@ -70,6 +70,7 @@ and `Contract.otm_options (same parameters)`
  => [1097.5, 1100.0, 1102.5, 1105.0, 1107.5, 1110.0, 1112.5] # these are the itm strikes
  > itm[1100.to_d].last_trading_day  
  => ["2018-05-18", "2018-06-15", "2018-07-20", "2018-08-17", "2018-09-21", "2018-12-21", "2019-01-18", "2019-06-21",
+ # get market price for each GOOG[1100]-Put-Option, fetch asynchronous, finally display the stored values
  > itm[1100.to_d].map{|c| c.market_price(thread: true)}.each( &:join) 
  > itm[1100.to_d].map{ |c| c.misc.last.to_f}
  => [6.875, 13.2, 18.75, 24.725, 27.85, 35.85, 37.275, 48.25, 58.1] 
