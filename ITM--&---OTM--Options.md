@@ -32,7 +32,7 @@ By grouping around the atm_strike, _above_market_price_ (amp) and  _below_market
 >  amp = h[1][0..4]
    => [1045.0, 1047.5, 1050.0, 1052.5, 1055.0] 
 ```
-#### Appropriate Expiries (Monthly Options)
+#### Monthly Options
 The response of `:RequestOptionChainDefinition` contains a collection of `:expirations`. They are provided as  `Date`-Objects. Its easy to filter monthly expiries. As the third Friday appears in the day-range of 15 to 21:
 ``` 
 > monthly_expirations = C.received[:OptionChainDefinition].last.expirations.find_all{|y| (15..21).include? y.day }
