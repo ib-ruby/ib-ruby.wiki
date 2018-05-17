@@ -35,7 +35,7 @@ head :002 > w.con_id
 ```
 In its basic use `IB::Contract.verify` returns the number of processed Contracts.
 
-If TWS returns multiple contracts, they are stored in `C.received[:ContractData]`  (if used in the [console](Console)) **and** are accessible in the provided block:
+If TWS returns multiple contracts, they are stored in `C.received[:ContractData]`  ([console](Console)-Environment) **and** are accessible in the provided block:
 ```ruby
 > f =  Future.new symbol: 'DAX', expiry: 201806, exchange: 'DTB', currency: 'EUR'
  => #<IB::Future:0x00000000024d4020 @attributes={:symbol=>"DAX", :expiry=>"201806", :exchange=>"DTB", :currency=>"EUR", :created_at=>2018-03-27 20:48:34 +0000, :con_id=>0, :right=>"", :include_expired=>false, :sec_type=>"FUT"}> 
@@ -47,10 +47,13 @@ If TWS returns multiple contracts, they are stored in `C.received[:ContractData]
 > dax_futures.multiplier
  => [25, 5] 
 ``` 
+
+**_notice:_** `IB::Symbols::Options.ibm_lazy_strike` and `IB::Symbols::Options.ibm_lazy_strike` provide two lazy defined options returning corresponding options when used in `verify`. 
+
 ### verify! acts as a switch
 Contract_verify returns the count of detected contracts in the IB-Database. This enables its use in an if-then-else-branch.
 ```ruby
-> softbank = IB::Stock.new symbol: 9984, currency: 'CHF' , primary_exchange:'EBS'
+> softbank = IB::Stock.new symbol: 9984, currency: 'CHF' , primary_exchange: 'EBS'
 > if softbank.verify!
 >    IB::Limit.order contract: softbank, action: :buy, price: buy_price , size: order_size 
 > else
