@@ -68,7 +68,7 @@ Assuming, a [watchlist](Watchlists) was setup
 > puts Symbols::W1.map(&:to_human).join ", "
 <Stock: T USD>, <Stock: VZ USD>, <Stock: BMY USD>, <Stock: DE USD>, <Stock: KO USD>, <Stock: CAT USD>, <Stock: FL USD>, <Stock: IBM USD>, <Stock: K USD>, <Stock: GE USD>, <Stock: RH USD>
 ```
-To verify all `IB::Contracts` asynchronous, just collect any thread into an array and join itd.
+To verify all `IB::Contracts` asynchronous, just collect any thread into an array and join it.
 ```ruby
 > verified_symbols = []
 > Symbols::W1.map{|y| y.verify(thread: true){ |c| verified_symbols << c }}.each &:join
