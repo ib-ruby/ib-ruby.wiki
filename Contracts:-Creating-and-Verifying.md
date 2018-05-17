@@ -12,7 +12,7 @@ Default values are defined in
 
 One can never be sure, if provided attributes are still valid, either because the IB-database changed or the asset simply changed trading-places or trading-requirements, leading in a trade in an unexpected asset or other unintended behaviour.
 ### verify!
-To ease the process of verification of given contract-attributes, a handy »verify!« method is provided.
+To ease the process of verification of given contract-attributes, a handy `verify!` method is provided.
 ```ruby
  > w =  IB::Symbols::Stocks.wfc
  > w.con_id
