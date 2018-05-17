@@ -22,7 +22,7 @@ To ease the process of verification of given contract-attributes, a handy »veri
 head :002 > w.con_id
  => 10375 
 ```
-`IB::Contract.verify!` uses defaults defined  in the »contract_config«-file and sends a `:RequestContractData`-Message and updates the defined contract in place. 
+`IB::Contract.verify!` uses defaults defined  in the »contract_config«-file, sends a `:RequestContractData`-Message and updates the defined contract in place. 
 
 `IB::Contract.verify` just sends the `:RequestContractData`-Message and provides any TWS-Response to the provided block. The `IB::Contract`-Object remains untouched. 
 ```ruby
