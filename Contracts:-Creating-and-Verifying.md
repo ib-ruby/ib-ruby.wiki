@@ -32,9 +32,9 @@ head :002 > w.con_id
  > w.to_human
  => "<Stock: WFC USD NYSE NYSE>" 
 ```
-`IB::Contract.verify` returns the number of processed Contracts.
+In its basic use `IB::Contract.verify` returns the number of processed Contracts.
 
-If TWS returns multiple contracts, they are stored in _IB::Connection.current.received[:ContractData]_  (if received is active) **and** are accessible in the provided block:
+If TWS returns multiple contracts, they are stored in `IB::Connection.current.received[:ContractData]`  (if received is active) **and** are accessible in the provided block:
 ```ruby
 > f =  Future.new symbol: 'DAX', expiry: 201806, exchange: 'DTB', currency: 'EUR'
  => #<IB::Future:0x00000000024d4020 @attributes={:symbol=>"DAX", :expiry=>"201806", :exchange=>"DTB", :currency=>"EUR", :created_at=>2018-03-27 20:48:34 +0000, :con_id=>0, :right=>"", :include_expired=>false, :sec_type=>"FUT"}> 
@@ -58,28 +58,17 @@ Contract_verify returns the count of detected contracts in the IB-Database. This
 ```
 ## Concurrent verifying of IB::Contracts
 If a bunch of `IB::Contracts` should be verified, `verify!` can be called for each.
-The entries are processed sequentially. Its slow.
+The entries are processed sequentially, which is slow.
 
-`Contract.verify` has the ability, to fire the requests at once. It simply returns the receiver-threads. 
+`Contract.verify( thread: true )` just submits requests. It returns the receiver-thread. 
 
 Assuming, a [watchlist](Watchlists) was setup
 ```ruby
 > Symbols.allocate_collection :w1
-> puts Symbols::W1.map(&:to_human).join "\n"
-<Stock: T USD>
-<Stock: VZ USD>
-<Stock: BMY USD>
-<Stock: DE USD>
-<Stock: KO USD>
-<Stock: CAT USD>
-<Stock: FL USD>
-<Stock: IBM USD>
-<Stock: K USD>
-<Stock: GE USD>
-<Stock: RH USD>
+> puts Symbols::W1.map(&:to_human).join ", "
+<Stock: T USD>, <Stock: VZ USD>, <Stock: BMY USD>, <Stock: DE USD>, <Stock: KO USD>, <Stock: CAT USD>, <Stock: FL USD>, <Stock: IBM USD>, <Stock: K USD>, <Stock: GE USD>, <Stock: RH USD>
 ```
-To verify all `IB::Contracts` asynchronous, `Contract.verify` is called, passing the parameter `thread: true`. 
-The returned threads are collected in an `Array`, then for each member `Thread.join` is called.
+To verify all `IB::Contracts` asynchronous, just collect any thread into an array and join itd.
 ```ruby
 > verified_symbols = []
 > Symbols::W1.map{|y| y.verify(thread: true){ |c| verified_symbols << c }}.each &:join
