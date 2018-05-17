@@ -24,6 +24,16 @@ head :002 > w.con_id
 ```
 `IB::Contract.verify!` uses defaults defined  in the »contract_config«-file, sends a `:RequestContractData`-Message and **updates the contract in place**. 
 
+#### verify! acts as a switch
+`Contract.verify!` returns the detected contract – or nil in case of _no match_. This enables its use in an if-then-else-branch.
+```ruby
+> softbank = IB::Stock.new symbol: 9984, currency: 'CHF' , primary_exchange: 'EBS'
+> if softbank.verify!
+>    IB::Limit.order contract: softbank, action: :buy, price: buy_price , size: order_size 
+> else
+>    logger.error { "Contract #{softbank.to_human}: something is wrong or missing " }
+> end
+```
 ## verify
 `IB::Contract.verify` just sends the `:RequestContractData`-Message and provides any TWS-Response to the provided block. The `IB::Contract`-Object remains untouched. 
 ```ruby
@@ -50,16 +60,7 @@ If TWS returns multiple contracts, they are stored in `C.received[:ContractData]
 
 **_notice:_** `IB::Symbols::Options.ibm_lazy_strike` and `IB::Symbols::Options.ibm_lazy_strike` provide two lazy defined options returning corresponding options when used in `verify`. 
 
-### verify! acts as a switch
-Contract_verify returns the count of detected contracts in the IB-Database. This enables its use in an if-then-else-branch.
-```ruby
-> softbank = IB::Stock.new symbol: 9984, currency: 'CHF' , primary_exchange: 'EBS'
-> if softbank.verify!
->    IB::Limit.order contract: softbank, action: :buy, price: buy_price , size: order_size 
-> else
->    logger.error { "Contract #{softbank.to_human}: something is wrong or missing " }
-> end
-```
+
 ## Concurrent verifying of IB::Contracts
 If a bunch of `IB::Contracts` should be verified, `verify!` can be called for each.
 The entries are processed sequentially, which is slow.
