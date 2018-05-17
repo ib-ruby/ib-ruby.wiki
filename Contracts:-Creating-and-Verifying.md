@@ -11,7 +11,7 @@ Default values are defined in
 > (ib-ruby-root)/contract_config.yml
 
 One can never be sure, if provided attributes are still valid, either because the IB-database changed or the asset simply changed trading-places or trading-requirements, leading in a trade in an unexpected asset or other unintended behaviour.
-
+### verify!
 To ease the process of verification of given contract-attributes, a handy »verify« method is provided.
 ```ruby
  > w =  IB::Symbols::Stocks.wfc
@@ -22,8 +22,9 @@ To ease the process of verification of given contract-attributes, a handy »veri
 head :002 > w.con_id
  => 10375 
 ```
-`IB::Contract.verify!` uses defaults defined  in the »contract_config«-file, sends a `:RequestContractData`-Message and updates the defined contract in place. 
+`IB::Contract.verify!` uses defaults defined  in the »contract_config«-file, sends a `:RequestContractData`-Message and **updates the defined contract in place**. 
 
+## verify
 `IB::Contract.verify` just sends the `:RequestContractData`-Message and provides any TWS-Response to the provided block. The `IB::Contract`-Object remains untouched. 
 ```ruby
  > w = nil
@@ -46,7 +47,7 @@ If TWS returns multiple contracts, they are stored in `C.received[:ContractData]
 > dax_futures.multiplier
  => [25, 5] 
 ``` 
-### Contract#verify may be used as switch
+### verify! acts as a switch
 Contract_verify returns the count of detected contracts in the IB-Database. This enables its use in an if-then-else-branch.
 ```ruby
 > softbank = IB::Stock.new symbol: 9984, currency: 'CHF' , primary_exchange:'EBS'
