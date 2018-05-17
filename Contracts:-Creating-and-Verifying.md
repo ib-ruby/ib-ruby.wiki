@@ -34,7 +34,7 @@ head :002 > w.con_id
 ```
 In its basic use `IB::Contract.verify` returns the number of processed Contracts.
 
-If TWS returns multiple contracts, they are stored in `IB::Connection.current.received[:ContractData]`  (if received is active) **and** are accessible in the provided block:
+If TWS returns multiple contracts, they are stored in `C.received[:ContractData]`  (if used in the [console](Console)) **and** are accessible in the provided block:
 ```ruby
 > f =  Future.new symbol: 'DAX', expiry: 201806, exchange: 'DTB', currency: 'EUR'
  => #<IB::Future:0x00000000024d4020 @attributes={:symbol=>"DAX", :expiry=>"201806", :exchange=>"DTB", :currency=>"EUR", :created_at=>2018-03-27 20:48:34 +0000, :con_id=>0, :right=>"", :include_expired=>false, :sec_type=>"FUT"}> 
