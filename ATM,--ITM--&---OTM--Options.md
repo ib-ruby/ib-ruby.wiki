@@ -60,8 +60,8 @@ Its easily build using a small lambda-helper
   end
 ```
 A similar one is needed to sort by expiry.
-## Contract.otm_option & itm_option   
-Anything is tied together in `Contract.option_chain` (part of the gateway-extension --> model/gw/contract.rb). Its queried  through `Contract.itm_options( count: n, right: {:put|:call}, ref_price: {n | :request}, sort: { :strike | :expiry}` 
+## atm -, otm- and itm_options in Practice   
+Anything is tied together in `Contract.option_chain` (part of the gateway-extension --> model/gw/contract.rb). Its queried  through `Contract.atm_options( right: {:put | :call} , ref_price: {some price}`, `Contract.itm_options( count: n, right: {:put|:call}, ref_price: {n | :request}, sort: { :strike | :expiry}` 
 and `Contract.otm_options (same parameters)`
 ```ruby 
  > goog =  IB::Stock.new symbol: 'GOOG'
@@ -76,5 +76,6 @@ and `Contract.otm_options (same parameters)`
  => [6.875, 13.2, 18.75, 24.725, 27.85, 35.85, 37.275, 48.25, 58.1] 
 
 ```
+
 To investigate further, take a look at the [volatility-research example](https://github.com/ib-ruby/ib-ruby/blob/master/example/volatility_research).
 
