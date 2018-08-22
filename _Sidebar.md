@@ -17,3 +17,4 @@
   * [Marketdata](Request-Marketdata)
   * [Market Price](Case-Study%3A-Get-Market-Price)
   * [ATM, ITM & OTM Options](ATM%2C--ITM--%26---OTM--Options)
+  * [Role script for a Beginner (in progress)](https://github.com/ib-ruby/ib-ruby/wiki/Role-script-for-a-Beginner-(in-progress))
