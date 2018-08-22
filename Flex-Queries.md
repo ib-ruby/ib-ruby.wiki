@@ -70,5 +70,19 @@ Without converting to a Hash, the script returns an [Ox::Element](/ohler55/ox/bl
 > q1.FlexStatements.nodes.accountId
  => ["U180146", "U510115", "U797314", "U811510"] 
 ```
-More options do analyse the xml-tree are specified on the [Ox Project Page](/ohler55/ox)
+More options to analyse the xml-tree are specified on the [Ox Project Page](/ohler55/ox)
+
+## Multible Queries
+Once **IB::Flex** is initialized with a token, subsequent queries can be submitted just by the `query_id`
 ```
+> pp IB::Flex.new(  query_id: 323860, return_hash: true, ).run
+{:FlexStatementResponse=>
+  [{:timestamp=>"22 August, 2018 11:32 AM EDT"},
+   {:Status=>"Warn"},
+   {:ErrorCode=>"1019"},
+   {:ErrorMessage=>
+     "Statement generation in progress. Please try again shortly."}]}
+ => {:FlexStatementResponse=>[{:timestamp=>"22 August, 2018 11:32 AM EDT"}, {:Status=>"Warn"}, {:ErrorCode=>"1019"}, {:ErrorMessage=>"Statement generation in progress. Please try again shortly."}]} 
+
+```
+The Flex-Query-Server does complain about the complexity of the query, not a missing token!
