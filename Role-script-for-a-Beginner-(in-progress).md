@@ -123,6 +123,8 @@ OK
 * let the user make his choice
 * place the limit order for mid price
 
+## API Read: Get current orders and cancel / modify one combo order (strangle)
+
 ## API Read/Write: Script to place a 15 delta strangle limit order, monthly expiry, min DD days from now, of /CL
 
 * get first monthly expiry after DD days
