@@ -54,22 +54,22 @@ Connection established on Port  4002, client_id 3000 used
 
 > puts G.active_accounts.portfolio_values.to_human.join("\n")
 <PortfolioValue: DU167348Pos=720 @ 16.365;Value=11782.87;PNL=-4520.41 unrealized;<Stock: BLUE EUR SBF>
-<PortfolioValue: DU167348Pos=812 @ 31.31;Value=25423.64;PNL=6199.54 unrealized;<Stock: CIEN USD NYSE>
-<PortfolioValue: DU167348Pos=44 @ 47.03;Value=2069.32;PNL=1125.52 unrealized;<Stock: CSCO USD NASDAQ>
-<PortfolioValue: DU167348Pos=1366 @ 17.059;Value=23302.32;PNL=-11281.23 unrealized;<Stock: DBA USD ARCA>
-<PortfolioValue: DU167348Pos=-1 @ 15.662;Value=-15.66;PNL=1.97 unrealized;<Stock: DBB USD ARCA>
-<PortfolioValue: DU167348Pos=100 @ 60.174;Value=6017.4;PNL=-437.76 unrealized;<Stock: J36 USD SGX>
-<PortfolioValue: DU167348Pos=1 @ 397.939;Value=397.94;PNL=120.95 unrealized;<Stock: NEU USD NYSE>
-<PortfolioValue: DU167348Pos=100 @ 57.35;Value=5735.0;PNL=439.0 unrealized;<Stock: WFC USD NYSE>
-<PortfolioValue: DU167349Pos=48 @ 98.83;Value=4743.84;PNL=1816.32 unrealized;<Stock: ALB USD NYSE>
-<PortfolioValue: DU167349Pos=740 @ 16.365;Value=12110.17;PNL=-4637.96 unrealized;<Stock: BLUE EUR SBF>
-<PortfolioValue: DU167349Pos=1032 @ 71.975;Value=74278.62;PNL=-7624.45 unrealized;<Stock: CBA AUD ASX>
-<PortfolioValue: DU167349Pos=28 @ 31.31;Value=876.68;PNL=212.92 unrealized;<Stock: CIEN USD NYSE>
-<PortfolioValue: DU167349Pos=51 @ 47.03;Value=2398.53;PNL=1304.58 unrealized;<Stock: CSCO USD NASDAQ>
-<PortfolioValue: DU167349Pos=1264 @ 71.61;Value=90515.04;PNL=8205.06 unrealized;<Stock: D USD NYSE>
-<PortfolioValue: DU167349Pos=273 @ 17.059;Value=4657.05;PNL=-1636.96 unrealized;<Stock: DBA USD ARCA>
-<PortfolioValue: DU167349Pos=-240 @ 12.35;Value=-2964.0;PNL=3043.49 unrealized;<Stock: GE USD NYSE>
-<PortfolioValue: DU167349Pos=5146 @ 22.08;Value=113623.68;PNL=34469.81 unrealized;<Stock: LHA EUR IBIS>
-<PortfolioValue: DU167349Pos=223 @ 55.96;Value=12479.08;PNL=3199.08 unrealized;<Stock: NTR USD NYSE>
-<PortfolioValue: DU167349Pos=-100 @ 32.75;Value=-3275.0;PNL=139.79 unrealized;<Stock: T USD NYSE>
+<PortfolioValue: DU167348 Pos=812 @ 31.31;Value=25423.64;PNL=6199.54 unrealized;<Stock: CIEN USD NYSE>
+<PortfolioValue: DU167348 Pos=44 @ 47.03;Value=2069.32;PNL=1125.52 unrealized;<Stock: CSCO USD NASDAQ>
+<PortfolioValue: DU167348 Pos=1366 @ 17.059;Value=23302.32;PNL=-11281.23 unrealized;<Stock: DBA USD ARCA>
+<PortfolioValue: DU167348 Pos=-1 @ 15.662;Value=-15.66;PNL=1.97 unrealized;<Stock: DBB USD ARCA>
+<PortfolioValue: DU167348 Pos=100 @ 60.174;Value=6017.4;PNL=-437.76 unrealized;<Stock: J36 USD SGX>
+<PortfolioValue: DU167348 Pos=1 @ 397.939;Value=397.94;PNL=120.95 unrealized;<Stock: NEU USD NYSE>
+<PortfolioValue: DU167348 Pos=100 @ 57.35;Value=5735.0;PNL=439.0 unrealized;<Stock: WFC USD NYSE>
+<PortfolioValue: DU167349 Pos=48 @ 98.83;Value=4743.84;PNL=1816.32 unrealized;<Stock: ALB USD NYSE>
+<PortfolioValue: DU167349 Pos=740 @ 16.365;Value=12110.17;PNL=-4637.96 unrealized;<Stock: BLUE EUR SBF>
+<PortfolioValue: DU167349 Pos=1032 @ 71.975;Value=74278.62;PNL=-7624.45 unrealized;<Stock: CBA AUD ASX>
+<PortfolioValue: DU167349 Pos=28 @ 31.31;Value=876.68;PNL=212.92 unrealized;<Stock: CIEN USD NYSE>
+<PortfolioValue: DU167349 Pos=51 @ 47.03;Value=2398.53;PNL=1304.58 unrealized;<Stock: CSCO USD NASDAQ>
+<PortfolioValue: DU167349 Pos=1264 @ 71.61;Value=90515.04;PNL=8205.06 unrealized;<Stock: D USD NYSE>
+<PortfolioValue: DU167349 Pos=273 @ 17.059;Value=4657.05;PNL=-1636.96 unrealized;<Stock: DBA USD ARCA>
+<PortfolioValue: DU167349 Pos=-240 @ 12.35;Value=-2964.0;PNL=3043.49 unrealized;<Stock: GE USD NYSE>
+<PortfolioValue: DU167349 Pos=5146 @ 22.08;Value=113623.68;PNL=34469.81 unrealized;<Stock: LHA EUR IBIS>
+<PortfolioValue: DU167349 Pos=223 @ 55.96;Value=12479.08;PNL=3199.08 unrealized;<Stock: NTR USD NYSE>
+<PortfolioValue: DU167349 Pos=-100 @ 32.75;Value=-3275.0;PNL=139.79 unrealized;<Stock: T USD NYSE>
 ```
