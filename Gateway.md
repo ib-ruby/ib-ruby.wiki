@@ -73,3 +73,4 @@ Connection established on Port  4002, client_id 3000 used
 <PortfolioValue: DU167349 Pos=223 @ 55.96;Value=12479.08;PNL=3199.08 unrealized;<Stock: NTR USD NYSE>
 <PortfolioValue: DU167349 Pos=-100 @ 32.75;Value=-3275.0;PNL=139.79 unrealized;<Stock: T USD NYSE>
 ```
+__notice:__ The method #to_human is aliased with #to_s, thus `puts G.active_accounts.portfolio_values.join("\n")` prints the same output.
