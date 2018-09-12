@@ -31,9 +31,7 @@ new demo_advisor detected => DF167347
 new demo_user detected => DU167348
 new demo_user detected => DU167349
 Got next valid order id: 1.
-DU167348 :: Requesting AccountData 
 DU167348 => Count of AccountValues: 218 
-DU167349 :: Requesting AccountData 
 DU167349 => Count of AccountValues: 218 
 Connection established on Port  4002, client_id 3000 used
 
