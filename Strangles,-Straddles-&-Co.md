@@ -1,4 +1,4 @@
-`IB::Straddle` (....) simplify the construction of most common Combos
+`IB::Straddle` simplifies the construction of the most common Combo
  
 **`IB-Ruby`** handles complex Contracts (Combos) via  `IB::Bags` and has some predefined `IB::Symbols`
 
