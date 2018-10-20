@@ -12,6 +12,7 @@
 * Contracts
   * [Expiry & LastTradingDay](Contracts%3A-Using-Expiry-%26-LastTradingDay)
   * [Create & Verify](Contracts%3A-Creating-and-Verifying)
+  * [Stradles] (Strangles,-Straddles-&-Co)
 * Case Studies
   * [Financial Advisor](Message%3A-ReceiveFA)
   * [Marketdata](Request-Marketdata)
