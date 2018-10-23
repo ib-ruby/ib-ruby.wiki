@@ -25,7 +25,7 @@ the_straddle.legs.to_human
 the_straddle.description
  => "<Straddle Estx50(3000.0)[Dec 2018]>" 
 ```
-`IB::Straddle` shares the `sec_type`Attribute with `IB::Bag` and thus can be used as contract in [watchlists](../Watchlists) or``place_order'
+`IB::Straddle` shares the `sec_type`Attribute with `IB::Bag` and thus can be used as contract in [watchlists](../Watchlists) or`place_order`
 ```
 the_order =  Limit.order( size: 3, action: :sell, price: 245, 
                           contract: the_straddle )
