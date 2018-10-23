@@ -44,3 +44,25 @@ the_strangle.to_human
  => "<Strangle Estx50(3200.0,3000.0)[Dec 2018]>
 ```
 It does not matter, if a regular or an inverse Strangle should be build. 
+
+## Calendar
+As Straddles, Calandar-Spreads are build either form a Sample or »in situ« using Underlying, strike, front + back-month. **The front month is sold!**
+
+```
+calendar = IB::Calendar.new underlying: IB::Symbols::Index.stoxx, strike: 3000, 
+                                        front: 201812, back: 201903
+calendar.to_human
+ => "<Calendar Estx50 put(3000.0)[-1 :Dec 2018 |+|1 :Mar 2019  >" 
+
+```
+builds a put Calendar-Spread, selling the front-month and buying the back-month. 
+
+Alternatively the Spread can be defined relative to a master-option:
+```
+master = calendar.legs.first   # front-option
+m_calendar = IB::Calendar.new master, back: 201903
+m_calendar.to_human
+ => "<Calendar ESTX50 put(3000.0)[-1 :Dec 2018 |+|1 :Mar 2019  >" 
+m.calendar.combo_legs == calendar.combo_legs
+ => true
+```
