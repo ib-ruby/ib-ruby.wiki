@@ -11,7 +11,7 @@ IB::Symbols::Combo.stoxx_straddle:
 ```
 This is not very confortable and difficult to remember.
 
-`IB::Straddle` defines Combo-Contracts via  'underlying', 'strike' and 'expiry' or by providing a blue-print for the legs. It verificates the validiy of the proposed legs and associates proper `combo_legs` to the `IB::Contract`
+`IB::Straddle` defines Combo-Contracts via  'underlying', 'strike' and 'expiry' or by providing a blue-print for the legs. It verificates the validity of the proposed legs and associates proper `combo_legs` to the `IB::Contract`
 
 ```
 the_straddle =  IB::Straddle.new underlying: IB::Symbols::Index.stoxx, 
