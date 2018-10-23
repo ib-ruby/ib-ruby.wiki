@@ -11,7 +11,7 @@ IB::Symbols::Combo.stoxx_straddle:
 ```
 This is not very confortable and difficult to remember.
 
-`IB::Straddle` defines Combo-Contracts much more easy. It is build via  'underlying', 'strike' and 'expiry' or by providing a blue-print for the legs.
+`IB::Straddle` defines Combo-Contracts via  'underlying', 'strike' and 'expiry' or by providing a blue-print for the legs. It verificates the validiy of the proposed legs and associates proper `combo_legs` to the `IB::Contract`
 
 ```
 the_straddle =  IB::Straddle.new underlying: IB::Symbols::Index.stoxx, 
@@ -25,14 +25,9 @@ the_straddle.legs.to_human
 the_straddle.description
  => "<Straddle Estx50(3000.0)[Dec 2018]>" 
 ```
-The `IB::Bag`-Object is accessible via the `#bag` method
-```
-the_straddle.bag == IB::Symbols::Combo.stoxx_straddle   
- => true
-```
-The Combo can be used as any Contract to `place_order`
+`IB::Straddle` shares the `sec_type`Attribute with `IB::Bag` and thus can be used as contract in `place_order'
 ```
 the_order =  Limit.order( size: 3, action: :sell, price: 245, 
-                          contract: the_straddle.bag )
+                          contract: the_straddle )
 G.active_accounts.first.place_order order: the_order
 ```
