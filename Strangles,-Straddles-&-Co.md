@@ -1,3 +1,4 @@
+## Straddle
 `IB::Straddle` simplifies the construction of the most common Combo
  
 **`IB-Ruby`** handles complex Contracts (Combos) via  `IB::Bags` and has some predefined `IB::Symbols`
@@ -31,3 +32,15 @@ the_order =  Limit.order( size: 3, action: :sell, price: 245,
                           contract: the_straddle )
 G.active_accounts.first.place_order order: the_order
 ```
+
+## Strangle
+
+`IB::Strangle` simplifies the definition of Strangles. An Underlying is required (Index, Future, Stock).
+Compared to `IB::Straddles` the strike is split to `:p` and `:c`
+
+```
+the_strangle = IB::Strangle.new underlying: IB::Symbols::Index.stoxx, c: 3000, p: 3200 
+the_strangle.to_human
+ => "<Strangle Estx50(3200.0,3000.0)[Dec 2018]>
+```
+It does not matter, if a regular or an inverse Strangle should be build. 
