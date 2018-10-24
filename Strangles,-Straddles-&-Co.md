@@ -66,3 +66,15 @@ m_calendar.to_human
 m.calendar.combo_legs == calendar.combo_legs
  => true
 ```
+## Vertical
+Verticals are defined as straightforward
+```
+# in situ
+the_v = IB::Vertical.new underlying: IB::Symbols::Index.stoxx, buy: 3200, sell: 3000 
+the_v.to_human
+ => "<Vertical Estx50 put(1 :3200.0 |+|-1 :3000.0  )[Dec 2018]>" 
+# or by master
+new_v = IB::Vertical.new sell: the_v.legs.first, buy: 2400 
+new_v.to_human
+ => "<Vertical ESTX50 put(-1 :3200.0 |+|1 :2400.0  )[Dec 2018]>"
+```
