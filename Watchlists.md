@@ -10,7 +10,7 @@ By default, Watchlists reside in the `symbols`-directory of `ib-ruby`. This can 
  => #<Pathname:/home/ubuntu/workspace/ib-ruby/bin>
 ```
 
-Watchlists are used to organize the output of `Account.portfolio_values`. If `IB::Gateway` is called with a `watchlist`-parameter, `Account.focuses` is initialized and portfolio-entries are grouped by their occurrence in provided watchlists. In particular, if complex contracts are defined in a watchlist, they are restored in `account.focuses` when the response to `:RequestAccountData`-Message is processed.
+Watchlists are used to organize the output of `Account.portfolio_values`. If `IB::Gateway` is called with a `watchlist`-parameter, `Account.focuses` is initialized and portfolio-entries are grouped by their occurrence in provided watchlists. In particular, if complex contracts are defined in a watchlist, they are restored in `Account.focuses` when the response to `:RequestAccountData`-Message is processed.
 
 
 ## Symbol Collections
