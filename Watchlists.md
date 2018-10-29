@@ -2,7 +2,7 @@ The GUI-Version of the TWS organizes symbols in different pages (Watchlists).
 
 **`IB-Ruby`** uses the same concept to organize and optimize operational issues and to support research and systematic trading efforts. The lists are organized as `Enumerator`, which extents its use. This feature lives entirely in the filesystem, no database is required, no further dependency is involved.
 
-By default, Watchlists reside in the `symbols`-directory of `ib-ruby`. This can be changed everytime through
+By default, Watchlists reside in the `symbols`-directory of `ib-ruby`. This can be changed anytime through
 ```
 > IB:Symbols.set_origin '.'  # (a valid path, either relative or absolute)
  => #<Pathname:.> 
