@@ -2,13 +2,16 @@ The GUI-Version of the TWS organizes symbols in different pages (Watchlists).
 
 **`IB-Ruby`** uses the same concept to organize and optimize operational issues and to support research and systematic trading efforts. The lists are organized as `Enumerator`, which extents its use. This feature lives entirely in the filesystem, no database is required, no further dependency is involved.
 
+By default, Watchlists reside in the `symbols`-directory of `ib-ruby`. This can be changed everytime through
+```
+> IB:Symbols.set_origin '.'  # (a valid path, either relative or absolute)
+ => #<Pathname:.> 
+> Symbols.set_origin( ".").realpath
+ => #<Pathname:/home/ubuntu/workspace/ib-ruby/bin>
+```
 
-Below is demonstrated, how OptionChains are stored in a SymbolCollection and how its members are accessed.  A sample of a systematic trading effort is event-based rolling of option and future contracts, organize the cycle 
+Watchlists are used to organize the output of `Account.portfolio_values`. If `IB::Gateway` is called with a `watchlist`-parameter, `Account.focuses` is initialized and portfolio-entries are grouped by their occurrence in provided watchlists. In particular, if complex contracts are defined in a watchlist, they are restored in `account.focuses` when the response to `:RequestAccountData`-Message is processed.
 
-  * sell naked Option until assigned,
-  * sell covered Calls until assigned
-
-and so on.
 
 ## Symbol Collections
 Everything is kept elementary simple: Collections are stored as editable files. The format is YAML. 
@@ -33,8 +36,23 @@ The CRUD Cycle
 head :012 > IB::Symbols::Demo.all
  => [] 
 ```
+## Using the Collection to Trade Complex Contracts
 
-## Working with the Collection
+Any IB:::Contract can be stored in the Collection. The composition of suitable Contracts and their trading can be separated using Collections as handy Contract-Stores.
+
+If - for instant - trading-ideas for several scenarios are outlined, Collections can act as easy and transparent stores. Occasionally the stored trading-concepts can be transmitted.
+```ruby
+> bear = IB::Symbols.allocate_collection :BearishSzenario
+> bear.add_contract :bear_spread_3000_2400, 
+                    IB::Vertical.new(  underlying: IB::Symbols::Index.stoxx, sell: 2500, buy: 3000,
+                                       right: :put, expiry: 201903)
+> neutral = IB::Symbols.allocate_collection :NeurtalSzenario
+> neutral.add_contract :slight_defensive_straddle, 
+                    IB::Straddle.new( underlying: IB::Symbols::Index.stoxx, strike: 3200, expiry: 291893)
+```
+
+
+## Option Chains
 
 Dynamically allocated Collections implement an `Enumerator` of `IB::Contracts`.
 This has neat consequences. 
