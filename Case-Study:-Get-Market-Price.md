@@ -6,64 +6,32 @@ How to extend this to larger collections?
 ## Creating the [Watchlist](Watchlists)
 ```ruby
 > symbols = %W( ANW  AEB  AED  AEG  AEH AER  HIVE AJRD AET  AMG  AFL  MITT  AGCO  A  AEM  ADC  AL  APD  AYR )
-> IB::Symbols.allocate_collection :w20                                     => IB::Symbols::W20 
-> symbols.each_with_index{ |s , i| IB::Symbols::W20.add_contract i,  IB::Stock.new( symbol: s ) }
-> IB::Symbols::W20.size                                                     => 19
+> IB::Symbols.allocate_collection :w20                               => IB::Symbols::W20 
+> symbols.each_with_index{ |s,i| IB::Symbols::W20.add_contract i, IB::Stock.new( symbol: s ) }
+> IB::Symbols::W20.size                                              => 19
 ```
 As documented in [Request MarketData](Request-Marketdata), its just a matter of sending a `:RequestMarketData`-Message, subsequently receive `:TickData` Messages and connect them to the `IB::Contract`. 
 
 ## IB::Contract.market_price
-This method does the job:
+is defined in /lib/gw/contract.rb.
+It sends the `:RequestMarketData`-Message and collects the TickType-Response.
+
+_in situ:_
 ```ruby
-module IB
-	class Contract
-	def market_price delayed:  true, thread: false
-
-		tws =  Connection.current 		 # get the initialized ib-ruby instance
-		the_id =  nil
-		finalize = false
-		#  switch to delayed data
-		tws.send_message :RequestMarketDataType, :market_data_type => :delayed if delayed
-		s_id = tws.subscribe(:TickSnapshotEnd) { |msg|	finalize = true	if msg.ticker_id == the_id }
-		tickdata = []
-		sub_id = tws.subscribe(:TickPrice, :TickSize,  :TickGeneric) do |msg|
-				tickdata << msg.the_data if msg.ticker_id == the_id 
-		end
-
-		# initialize »the_id« that is used to identify the received tick messages
-		# by firing the market data request
-		the_id = tws.send_message :RequestMarketData,  contract: self , snapshot: true 
-
-		#keep the method-call running until the request finished
-		#and cancel subscriptions to the message handler
-		# method returns the (running) thread or waits for completing the request and returns the compiled price-value
-		th = Thread.new do
-			i = 0
-			loop{ i+=1; sleep 0.1; break if finalize || i > 1000  } 
-			prices = tickdata.map do | element | 
-				element[:price] 	if [:delayed_close, :close_price ,:delayed_last, :last_price].include?( IB::TICK_TYPES[element[:tick_type ]]) # && element[:price] > 0  removed to enable request of prices for bags
-			end.compact
-			# store result in misc
-			self.misc << ( prices.sum / prices.size ) rescue 0
-			tws.unsubscribe sub_id  
-			tws.unsubscribe s_id 
-		end
-		if thread
-			th		# return thread
-		else
-			th.join
-			misc.last	# return 
-		end
-	end # def
-	end #  class
-end  # module
+> IB::Symbols::Stocks.sie.to_human      => "<Stock: SIE EUR>"
+> IB::Symbols::Stocks.sie.market_price{ |x| puts x.inspect }.to_f
+{:bid=>0.10168e3, :ask=>0.10196e3, :last=>0.10194e3, :close=>0.10172e3}
+ => 101.94 
 ```
+The market-price of the Siemens-stock is evaluated. If needed, detailed data are available through a block.
+### Multithreaded Gathering of Market-Data
+
 The purpose is to get actual market data for several `IB::Contracts`. The method of choice is to request _snapshot_data_ and assign the price component to the `misc`-attribute of the contract. 
 
 Effectively, `IB::Contract.market_price` **adds** the gathered price to the `IB::Contract.misc`, which is an `Array`. 
 
 ## Sequential Access to Market Prices
-Because `IB::Symbols-Enumerator` yields `IB::Contracts` its just possible to fetch market prices sequentially by traversing though the elements of the Enumerator 
+Because the `IB::Symbols-Enumerator` yields `IB::Contracts` its just possible to fetch market prices sequentially by traversing though the elements of the Enumerator. `Contract.market-price` has a `threaded-modus`, which collects data in background.
 
 ```ruby
 > IB::Symbols::W20.each &:market_data
