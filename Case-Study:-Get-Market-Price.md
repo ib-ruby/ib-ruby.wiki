@@ -13,7 +13,7 @@ How to extend this to larger collections?
 As documented in [Request MarketData](Request-Marketdata), its just a matter of sending a `:RequestMarketData`-Message, subsequently receive `:TickData` Messages and connect them to the `IB::Contract`. 
 
 ## IB::Contract.market_price
-is defined in /lib/gw/contract.rb.
+is defined in [/gw/contract.rb](/ib-ruby/ib-ruby/lib/gw/contract.rb).
 It sends the `:RequestMarketData`-Message and collects the TickType-Response.
 
 _in situ:_
