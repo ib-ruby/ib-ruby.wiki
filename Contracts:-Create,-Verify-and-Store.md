@@ -1,17 +1,18 @@
+### Default Attributes
 Contracts are defined by several attributes, depending on the security-type and additional requirements requested by exchanges. 
 
 | Security | Necessary Attributes | Default Attributes | Sometimes Required Attributes |
 | ------------------ | --------------------- | -------------------- | ----------------- |
-| Stocks             | Symbol, Exchange, Currency      | Exchange: SMART, Currency: USD   | PrimaryExchange |
+| Stocks             | Symbol, Exchange, Currency      | Exchange: SMART, Currency: USD   | PrimaryExchange, TradingClass |
 | Forex              | (+)                             | Exchange: IDEALPRO     |                 |
 | Future             | (+) Expiry                      |              | Multiplier      |
-| Option             | (+) Strike, Right               |              | Multiplier      |
+| Option             | (+) Strike, Right               |              | Multiplier, TradingClass      |
 
 Default values are defined in 
 > (ib-ruby-root)/contract_config.yml
 
 One can never be sure, if provided attributes are still valid, either because the IB-database changed or the asset simply changed trading-places or trading-requirements, leading in a trade in an unexpected asset or other unintended behaviour.
-### verify!
+### Contract#Verify!
 To ease the process of verification of given contract-attributes, a handy `verify!` method is provided.
 ```ruby
  > w =  IB::Symbols::Stocks.wfc
@@ -24,7 +25,7 @@ head :002 > w.con_id
 ```
 `IB::Contract.verify!` uses defaults defined  in the »contract_config«-file, sends a `:RequestContractData`-Message and **updates the contract in place**. 
 
-#### verify! acts as a switch
+##### verify! as switch
 `Contract.verify!` returns the detected contract – or nil in case of _no match_. This enables its use in an if-then-else-branch.
 ```ruby
 > softbank = IB::Stock.new symbol: 9984, currency: 'CHF' , primary_exchange: 'EBS'
@@ -34,14 +35,17 @@ head :002 > w.con_id
 >    logger.error { "Contract #{softbank.to_human}: something is wrong or missing " }
 > end
 ```
-## verify
+#### Mutable -- Immutable
+Sometimes this mutable approach has unexpected side-effects. If a contract is used as parameter when calling methods, any modification changes the object itself.
+
+`Contract#Verify` and  `Contract#Essential` provide a copy of the contract and act as key for immutable usage.
+## Contract#Essential
+The primary goal for `Contract#Essential` is to provide a store-able representation of contracts. The method is aliased from `Contract#ToYaml`. It returns a new contract-object, containing any information required to use the contract-object to fetch market-prices, option-parameters or  historical data, as well as argument to place an order.
+## Contract#Verify
 `IB::Contract.verify` just sends the `:RequestContractData`-Message and provides any TWS-Response to the provided block. The `IB::Contract`-Object remains untouched. 
 ```ruby
- > w = nil
- > IB::Symbols::Stocks.wfc.verify{| c | w = c } 
- => 1 
- > w.to_human
- => "<Stock: WFC USD NYSE NYSE>" 
+ > w = nil; IB::Symbols::Stocks.wfc.verify{| c | w = c }      => 1 
+ > w.to_human                                                 => "<Stock: WFC USD NYSE NYSE>" 
 ```
 In its basic use `IB::Contract.verify` returns the number of processed Contracts.
 
@@ -94,5 +98,12 @@ To verify all `IB::Contracts` asynchronous, just collect any thread into an arra
 
 ```
 
+An efficient approach to fetch market-data would be
+```ruby
+> market_data = []
+> Symbols::W1.map{|y| y.verify(thread: true){ |c| market_data << c ; c.market_price }}.each &:join
+> puts market_data.map{|c| [c.symbol, c.misc.to_f].join " -> "  }.join "\n"
+```
 
+```
 
