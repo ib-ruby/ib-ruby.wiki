@@ -98,11 +98,25 @@ To verify all `IB::Contracts` asynchronous, just collect any thread into an arra
 
 ```
 
-An efficient approach to fetch market-data would be
+An efficient approach to fetch market-data without compromising exiting objects would be
 ```ruby
-> market_data = []
-> Symbols::W1.map{|y| y.verify(thread: true){ |c| market_data << c ; c.market_price }}.each &:join
+> market_data = IB::Symbols::W1.map{|y| y.essential}
+> market_data.each{|c| c.market_price(thread: true)}.each &:join
 > puts market_data.map{|c| [c.symbol, c.misc.to_f].join " -> "  }.join "\n"
+T -> 30.32
+VZ -> 60.23
+BMY -> 54.05
+DE -> 147.87
+KO -> 50.3
+CAT -> 129.99
+FL -> 50.88
+IBM -> 121.7
+K -> 61.98
+GE -> 8.02
+RH -> 113.2
+T -> 30.32
+ => nil 
+
 ```
 
 ```
