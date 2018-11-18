@@ -101,7 +101,7 @@ To verify all `IB::Contracts` asynchronous, just collect any thread into an arra
 An efficient approach to fetch market-data without compromising exiting objects would be
 ```ruby
 > market_data = IB::Symbols::W1.map{|y| y.essential}
-> market_data.each{|c| c.market_price(thread: true)}.each &:join
+> market_data.map{|c| c.market_price(thread: true)}.join
 > puts market_data.sort_by( &:symbol).map{|c| [c.symbol, c.misc.to_f].join " -> "  }.join "\n"
 BMY -> 54.05
 CAT -> 129.99
@@ -118,4 +118,8 @@ VZ -> 60.23
  => nil 
 
 ```
-Please note, that its save to use the `IB::Symbols` contract directly. Modifiactions of `Contract#Misc` are fragile and not saved upon updating the contract through `IB::Symbols::{list}.add_contract`
+Please note, that its save to use the `IB::Symbols` contract directly. Modifiactions of `Contract#Misc` are fragile and not saved upon updating the contract through `IB::Symbols::{list}.add_contract`:
+``` ruby
+> Symbols::W1.map{|y| y.market_price( thread: true)}.join
+> puts Symbols::W1.sort_by( &:symbol).map{|c| [c.symbol, c.misc.to_f].join " -> "  }.join "\n"
+```
