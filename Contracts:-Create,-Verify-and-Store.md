@@ -118,4 +118,4 @@ VZ -> 60.23
  => nil 
 
 ```
-
+Please note, that its save to use the `IB::Symbols` contract directly. Modifiactions of `Contract#Misc` are fragile and not saved upon updating the contract through `IB::Symbols::{list}.add_contract`
