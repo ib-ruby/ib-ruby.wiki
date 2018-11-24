@@ -7,8 +7,9 @@ Lets estimate the margin-impact of a limit-order for a S&P 500 Mini-Future
 
 _( bin/gateway.rb )_
 ```ruby
-> o =  Limit.order action: :buy, size: 2,  price: 2650
-> os = G.active_accounts.first.preview order: o, contract: Symbols::Futures.es
+> the_order =  Limit.order action: :buy, size: 2,  price: 2650
+> the_user = G.active_accounts.first
+> os = the_user.preview order: the_order, contract: Symbols::Futures.es
 18:51:18 Got message 10 (IB::Messages::Incoming::ContractData)
 18:51:18 Got message 52 (IB::Messages::Incoming::ContractDataEnd)
 local_id 37
