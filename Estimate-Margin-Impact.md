@@ -1,7 +1,7 @@
 In the GUI-Version, the margin-impact of an order is displayed via »Order -> Preview«.
 
 
-__`ÌB-Ruby`__ keeps this methology.
+__`ÌB-Ruby-Gateway`__ keeps this methology.
 
 Lets estimate the margin-impact of a limit-order for a S&P 500 Mini-Future
 
