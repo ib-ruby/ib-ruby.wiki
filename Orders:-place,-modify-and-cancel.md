@@ -11,7 +11,7 @@ TWS responses with `:OpenOrder` and `OrderStatus` messages.
 This message is used to place _and_ to modify orders.
 
 ## Connection
-Plain vanilla IB-Ruby provides handy `Connection#place_order` and `Connection#modify_order` methods.
+Plain vanilla __`IB-Ruby`__ provides handy `Connection#place_order` and `Connection#modify_order` methods.
 ```ruby
 > the_order =  Limit.order action: :buy, size: 100, price: 50
 > the_contract = IB::Symbols::Stocks.wfc 
@@ -29,7 +29,7 @@ The gateway application handles orders at the account-level.
 
 Order-Objects can establish a link to a contract, thus only one argument is needed to initiate the process
 
-_(in bin/gateway.rb )_
+_(after executing bin/gateway.rb )_
 ```ruby
 > the_order =  Limit.order action: :buy, size: 100, price: 45, 
                            contract: IB::Symbols::Stocks.wfc
