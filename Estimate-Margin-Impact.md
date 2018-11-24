@@ -29,6 +29,6 @@ To estimate the impact of the order, just add the margin-requirements to the `Ac
 # (lists available keys)
 > the_user.simple_account_data_scan( 'FullInitMarginReq').key
  => [:FullInitMarginReq, :"FullInitMarginReq-C", :"FullInitMarginReq-S"] 
-> margin= G.active_accounts.first.simple_account_data_scan( 'FullInitMarginReq').value
+> margin= the_user.simple_account_data_scan( 'FullInitMarginReq').value
  => ["36343.95", "15539.01", "20804.93"] 
 ```
