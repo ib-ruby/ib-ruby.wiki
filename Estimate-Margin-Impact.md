@@ -21,3 +21,14 @@ local_id 37
 
 Behind the scene, the `what_if`-Flag on the `Limit.order` is set. Then the order is placed the usual way.
 The response from the TWS is recognized through the `OpenOrder`-Message. Part of the Order-State-Model is returned.
+
+To estimate the impact of the order, just add the margin-requirements to the `AccountValue`-item
+
+```ruby
+> the_user.account_values.key 
+# (lists available keys)
+> the_user.simple_account_data_scan( 'FullInitMarginReq').key
+ => [:FullInitMarginReq, :"FullInitMarginReq-C", :"FullInitMarginReq-S"] 
+> margin= G.active_accounts.first.simple_account_data_scan( 'FullInitMarginReq').value
+ => ["36343.95", "15539.01", "20804.93"] 
+```
