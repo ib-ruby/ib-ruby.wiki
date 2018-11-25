@@ -31,7 +31,7 @@ covers all options expiring in January 2019. When requested ([Contract.verify](h
 
 **_Notice:_** When a new query should be based on a previous queried contract, `last_trading_day`, `con_id`, `local_symbol` and `contract_detail` have to be resetted. `Contract.essential` removes `expiry`, `last_trading_day` and `contact_detail`
 ```ruby
-> o= IB::Symbols::Options.ge20.verify!.essential
+> o = IB::Symbols::Options.ge20.verify!.essential
  => #<IB::Option:0x00007f51740fddc8 @attributes={:symbol=>"GE", :con_id=>288135862, :exchange=>"SMART", :currency=>"USD", :strike=>13.0, :local_symbol=>"GE    190118C00013000", :multiplier=>100, :trading_class=>"GE", :right=>"C", :sec_type=>"OPT", :created_at=>2018-11-25 06:01:07 +0000, :include_expired=>false}, @description="General Electric 20 Call 2019-01"> 
 >  o.con_id = 0; o.local_symbol = ''
 >  o.to_human   =>  => "<Option: GE  call 13.0 SMART USD>" 
