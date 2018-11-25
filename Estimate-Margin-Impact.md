@@ -24,11 +24,14 @@ The response from the TWS is recognized through the `OpenOrder`-Message. Part of
 
 To estimate the impact of the order, just add the margin-requirements to the `AccountValue`-item
 
+(Account-Value-Objects have a `key`, a `value` and a `currency` attribute)
+
 ```ruby
-> the_user.account_values.key 
+> the_user.account_values.simple_account_data_scan( 'Margin').key
+ => [:NLVAndMarginInReview, :FullInitMarginReq, :"FullInitMarginReq-C", :"FullInitMarginReq-S", :FullMaintMarginReq, :"FullMaintMarginReq-C", :"FullMaintMarginReq-S", :InitMarginReq, :"InitMarginReq-C", :"InitMarginReq-S", :LookAheadInitMarginReq, :"LookAheadInitMarginReq-C", :"LookAheadInitMarginReq-S", :LookAheadMaintMarginReq, :"LookAheadMaintMarginReq-C", :"LookAheadMaintMarginReq-S", :MaintMarginReq, :"MaintMarginReq-C", :"MaintMarginReq-S", :PostExpirationMargin, :"PostExpirationMargin-C", :"PostExpirationMargin-S", :RegTMargin, :"RegTMargin-S"]
 # (lists available keys)
-> the_user.simple_account_data_scan( 'FullInitMarginReq').key
+> the_user.simple_account_data_scan( 'InitMargin').key
  => [:FullInitMarginReq, :"FullInitMarginReq-C", :"FullInitMarginReq-S"] 
-> margin= the_user.simple_account_data_scan( 'FullInitMarginReq').value
- => ["36343.95", "15539.01", "20804.93"] 
+> margin = the_user.simple_account_data_scan( 'InitMargin').first.value.to_f
+ => 36343.95 
 ```
