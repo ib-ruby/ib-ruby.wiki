@@ -27,9 +27,10 @@ To estimate the impact of the order, just add the margin-requirements to the `Ac
 (Account-Value-Objects have a `key`, a `value` and a `currency` attribute)
 
 ```ruby
+# (lists available keys containing "margin")
 > the_user.account_values.simple_account_data_scan( 'Margin').key
  => [:NLVAndMarginInReview, :FullInitMarginReq, :"FullInitMarginReq-C", :"FullInitMarginReq-S", :FullMaintMarginReq, :"FullMaintMarginReq-C", :"FullMaintMarginReq-S", :InitMarginReq, :"InitMarginReq-C", :"InitMarginReq-S", :LookAheadInitMarginReq, :"LookAheadInitMarginReq-C", :"LookAheadInitMarginReq-S", :LookAheadMaintMarginReq, :"LookAheadMaintMarginReq-C", :"LookAheadMaintMarginReq-S", :MaintMarginReq, :"MaintMarginReq-C", :"MaintMarginReq-S", :PostExpirationMargin, :"PostExpirationMargin-C", :"PostExpirationMargin-S", :RegTMargin, :"RegTMargin-S"]
-# (lists available keys)
+# we are interested in Initial margin requirements
 > the_user.simple_account_data_scan( 'InitMargin').key
  => [:FullInitMarginReq, :"FullInitMarginReq-C", :"FullInitMarginReq-S"] 
 > margin = the_user.simple_account_data_scan( 'InitMargin').first.value.to_f
