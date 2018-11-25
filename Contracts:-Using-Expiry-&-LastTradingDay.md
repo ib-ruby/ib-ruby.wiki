@@ -34,7 +34,7 @@ covers all options expiring in January 2019. When requested ([Contract.verify](h
 > o = IB::Symbols::Options.ge20.verify!.essential
  => #<IB::Option:0x00007f51740fddc8 @attributes={:symbol=>"GE", :con_id=>288135862, :exchange=>"SMART", :currency=>"USD", :strike=>13.0, :local_symbol=>"GE    190118C00013000", :multiplier=>100, :trading_class=>"GE", :right=>"C", :sec_type=>"OPT", :created_at=>2018-11-25 06:01:07 +0000, :include_expired=>false}, @description="General Electric 20 Call 2019-01"> 
 >  o.con_id = 0; o.local_symbol = ''
->  o.to_human   =>  => "<Option: GE  call 13.0 SMART USD>" 
+>  o.to_human   => "<Option: GE  call 13.0 SMART USD>" 
 >  o.verify {| c | puts c.to_human } 
 <Option: GE 20190118 call 13.0 SMART USD>
 <Option: GE 20200117 call 13.0 SMART USD>
