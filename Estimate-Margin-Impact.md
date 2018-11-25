@@ -1,7 +1,13 @@
 In the GUI-Version, the margin-impact of an order is displayed via »Order -> Preview«.
 
-
 __`ÌB-Ruby-Gateway`__ keeps this methology.
+
+```ruby
+ Account.preview order: {IB::Order} , contract: {IB::Contract}
+ ==> Hash: { :init_margin , :maint_margin, :equity_with_loan, :commission, :commission_currency, :warning }
+```
+Behind the scene, the `what_if`-Flag on the `Limit.order` is set. Then the order is placed the usual way.
+The response from the TWS is recognized through the `OpenOrder`-Message. Part of the Order-State-Model is returned.
 
 Lets estimate the margin-impact of a limit-order for a S&P 500 Mini-Future
 
@@ -19,8 +25,6 @@ local_id 37
      :commission=>0.41e1, :commission_currency=>"USD", :warning=>""} 
 ```
 
-Behind the scene, the `what_if`-Flag on the `Limit.order` is set. Then the order is placed the usual way.
-The response from the TWS is recognized through the `OpenOrder`-Message. Part of the Order-State-Model is returned.
 
 To estimate the impact of the order, just add the margin-requirements to the `AccountValue`-item
 
