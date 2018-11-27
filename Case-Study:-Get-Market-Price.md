@@ -26,8 +26,6 @@ How to extend this to larger collections?
 
 The purpose is to get actual market data for several `IB::Contracts`. The method of choice is to request _snapshot_data_ and assign the price component to the `misc`-attribute of the contract. 
 
-Effectively, `IB::Contract.market_price` **adds** the gathered price to the `IB::Contract.misc`, which is an `Array`. 
-
 #### Sequential Access to Market Prices
 Because the `IB::Symbols-Enumerator` yields `IB::Contracts` its just possible to fetch market prices sequentially by traversing though the elements of the Enumerator. `Contract.market-price` has a `threaded-modus`, which collects data in background.
 
