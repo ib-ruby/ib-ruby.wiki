@@ -5,7 +5,7 @@ Symbols::Futures.zn.verify!.market_price{|y| puts y.inspect; y[:last]}.to_f
 {:bid=>0.11925e3, :ask=>0.119265625e3, :last=>0.11925e3, :close=>0.119140625e3}
  => 119.25 
 ```
-The default response is to return the `last`-price, if present. Otherwise return the average of `bid` and `ask` or it this fails too, the `close`-price is returned.
+The default response is to return the `last`-price, if present. Otherwise return the average of `bid` and `ask` or if this fails too, the `close`-price is returned.
 
 ### Exercise 
 
