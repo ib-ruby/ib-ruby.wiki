@@ -14,7 +14,7 @@ Assuming, a watchlist `W20` containing 19 single stocks exists.
 How to assign effectively market data to each of the contract?
 How to extend this to larger collections?
 
-## Creating the [Watchlist](Watchlists)
+#### Creating the [Watchlist](Watchlists)
 ```ruby
 > symbols = %W( ANW  AEB  AED  AEG  AEH AER  HIVE AJRD AET  AMG  AFL  MITT  AGCO  A  AEM  ADC  AL  APD  AYR )
 > IB::Symbols.allocate_collection :w20                               => IB::Symbols::W20 
