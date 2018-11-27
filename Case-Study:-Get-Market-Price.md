@@ -1,3 +1,14 @@
+Basically `IB::Contract.market_price` combines the process of sending a `:RequestMarketData`-Message, collecting the TickType-Response and store the evaluated price in `IB::Contract.misc`. The results can be further customized in a block:
+
+```ruby
+Symbols::Futures.zn.verify!.market_price{|y| puts y.inspect; y[:last]}.to_f
+{:bid=>0.11925e3, :ask=>0.119265625e3, :last=>0.11925e3, :close=>0.119140625e3}
+ => 119.25 
+```
+The default response is to return the `last`-price, if present. Otherwise return the average of `bid` and `ask` or it this fails too, the `close`-price is returned.
+
+### Exercise 
+
 Assuming, a watchlist `W20` containing 19 single stocks exists.
 
 How to assign effectively market data to each of the contract?
@@ -10,20 +21,7 @@ How to extend this to larger collections?
 > symbols.each_with_index{ |s,i| IB::Symbols::W20.add_contract i, IB::Stock.new( symbol: s ) }
 > IB::Symbols::W20.size                                              => 19
 ```
-As documented in [Request MarketData](Request-Marketdata), its just a matter of sending a `:RequestMarketData`-Message, subsequently receive `:TickData` Messages and connect them to the `IB::Contract`. 
 
-## IB::Contract.market_price
-is defined in [/gw/contract.rb](/ib-ruby/ib-ruby/blob/master/lib/models/gw/contract.rb).
-It sends the `:RequestMarketData`-Message and collects the TickType-Response.
-
-_in situ:_
-```ruby
-> IB::Symbols::Stocks.sie.to_human      => "<Stock: SIE EUR>"
-> IB::Symbols::Stocks.sie.market_price{ |x| puts x.inspect }.to_f
-{:bid=>0.10168e3, :ask=>0.10196e3, :last=>0.10194e3, :close=>0.10172e3}
- => 101.94 
-```
-The market-price of the Siemens-stock is evaluated. If needed, detailed data are available through a block.
 ### Multithreaded Gathering of Market-Data
 
 The purpose is to get actual market data for several `IB::Contracts`. The method of choice is to request _snapshot_data_ and assign the price component to the `misc`-attribute of the contract. 
