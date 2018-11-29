@@ -33,7 +33,8 @@ _(after executing bin/gateway.rb )_
 ```ruby
 > the_order =  Limit.order action: :buy, size: 100, price: 45, 
                            contract: IB::Symbols::Stocks.wfc
-> G.active_accounts[1].place_order order: the_order
+> G.active_accounts[1].preview order: the_order  => {:init_margin=>0.9383838e5, :maint_margin=>0.8545908e5, :equity_with_loan=>0.98950817e6, :commission=>0.1e1, :commission_currency=>"USD", :warning=>""} 
+> G.active_accounts[1].place order: the_order    => {local_id}
 ```
 If necessary, the method verifies the contract and adjusts the price to the `min_tick` requirements of the contract.
 The response is stored in `Account.orders`
