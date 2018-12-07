@@ -1,3 +1,6 @@
+**DEPRECIATED** 
+
+Instead of a representation with specialized Contracts, IB::Spreads will be created out of Spread-Prototypes. Some Code is present in the Spread-Prototype Branch
 ## Straddle
 `IB::Straddle` simplifies the construction of the most common Combo
  
