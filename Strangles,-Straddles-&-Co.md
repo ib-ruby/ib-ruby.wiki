@@ -61,12 +61,6 @@ m_calendar.to_human
  => "<Calendar ESTX50 put(3000.0)[-1 :Dec 2018 |+|1 :Mar 2019  >" 
 m.calendar.combo_legs == calendar.combo_legs
  => true
-# or
-> zn = Symbols::Futures.zn; zn.expiry = 201906
-> ii=  IB::Calendar.fabricate zn, '-3m'
-> ii.to_human
- => "<Calendar ZN none(0.0)[1 :Jun 2019 |+|-1 :Mar 2019  >" 
-
 ```
 #### Rolling of Futures
 In __fabricate-Mode__ the Calendar-Spread can be used to roll Futures:
@@ -74,6 +68,12 @@ In __fabricate-Mode__ the Calendar-Spread can be used to roll Futures:
 > calendar =  IB::Calendar.fabricate IB::Symbols::Futures.zn, back: '3m'
 > calendar.to_human 
 		"<Calendar ZN none(0.0)[-1 :Dec 2018 |+|1 :Mar 2019  >" 
+# or
+> zn = Symbols::Futures.zn; zn.expiry = 201906
+> ii=  IB::Calendar.fabricate zn, '-3m'
+> ii.to_human
+ => "<Calendar ZN none(0.0)[1 :Jun 2019 |+|-1 :Mar 2019  >" 
+
 
 ```
 
