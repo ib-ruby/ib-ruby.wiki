@@ -1,7 +1,7 @@
 # Spread Prototypes 
 
 As for [Order-Prototypes](Order-Prototypes) `Spread-Prototypes` are provided to ease the definition of *complex-positions*. `Spread-Prototypes`automate the creation of `IB::Spread`-Contracts.
-`IB-Spread's` provide `#add_leg`and `#remove_leg` methods, to be used, for example, to roll an option:
+`IB-Spread` provides `#add_leg`and `#remove_leg` methods, to be used, for example, to roll an option:
 ```ruby
 > account =  G.active_accounts.first
 > o1 = Option.new( symbol: 'DAI', exchange: 'DTB', currency: 'EUR', strike: 50, expiry: 20181221, right: :put)
