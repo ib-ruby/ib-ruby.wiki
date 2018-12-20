@@ -5,7 +5,7 @@ As for [Order-Prototypes](Order-Prototypes) `Spread-Prototypes` are provided to 
 ```ruby
 > account =  G.active_accounts.first
 > o1 = Option.new( symbol: 'DAI', exchange: 'DTB', currency: 'EUR', strike: 50, expiry: 20181221, right: :put)
-> o2 =  o1.essential; o2.expiry = 201902
+> o2 =  o1.essential; o2.expiry = 201902   ## essential provides a copy of the Contract-Object
 > s =  IB::Spread.new
 > s.add_leg o1, action: :buy
 > s.add_leg o2, action: :sell
