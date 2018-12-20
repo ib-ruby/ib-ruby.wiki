@@ -1,7 +1,25 @@
-**IMPLEMENTATION IN MASTER BRANCH IS DEPRECIATED** 
+# Spread Prototypes 
 
-The current representation with specialized Contracts will be replaced by `Spread_Prototypes`.
-The following covers the implementation of the feature-branch
+As for [Order-Prototypes](Order-Prototypes) are provided to ease the definition of *complex-positions* ie. spreads. They lead to IB::Spreads, which serialize as `IB::Bag`. 
+
+A `IB-Spread` can manually build, for example to roll an option:
+```ruby
+> account =  G.active_accounts.first
+> o1 = Option.new( symbol: 'DAI', exchange: 'DTB', currency: 'EUR', strike: 50, expiry: 20181221, right: :put)
+> o2 =  o1.essential; o2.expiry = 201902
+> s =  IB::Spread.new
+> s.add_leg o1, action: :buy
+> s.add_leg o2, action: :sell
+> s.legs.to_human
+ => ["<Option: DAI 20181221 put 50.0 DTB EUR>", "<Option: DAI 20190215 put 50.0 DTB EUR>"] 
+> s.combo_legs.to_human
+ => ["<ComboLeg: buy 1 con_id 299669864 at DTB>", "<ComboLeg: sell 1 con_id 342146619 at DTB>"] 
+> s.currency = 'EUR'; s.symbol = 'DAI'; s.exchange = 'DTB' 
+> account.preview order: Limit.order( action: :buy, size: 10, price: 3.5 ), contract: s
+   => {:init_margin=>0.993409e5, :maint_margin=>0.9620193e5, :equity_with_loan=>0.95495394e6, :commission=>0.22e2, :commission_currency=>"EUR", :warning=>""} 
+  
+``` 
+OrderPrototypes are designed to ease the definition  of such spreads. They yield `IB::Spreads`, which can be modified further using `#add_leg( contract [, action:, weight:, ratio:])` and `#remove_leg( contract )`
 
 ## Straddle
 `IB::Straddle` simplifies the construction of the most common Combo
