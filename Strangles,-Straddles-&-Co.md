@@ -18,7 +18,6 @@ As for [Order-Prototypes](Order-Prototypes) `Spread-Prototypes` are provided to 
    => {:init_margin=>0.993409e5, :maint_margin=>0.9620193e5, :equity_with_loan=>0.95495394e6, :commission=>0.22e2, :commission_currency=>"EUR", :warning=>""} 
   
 ``` 
-Spread-Prototypes are designed to ease the definition  of such spreads. They yield `IB::Spreads`, which can be modified further using `#add_leg( contract [, action:, weight:, ratio:])` and `#remove_leg( contract )`
 
 ## Straddle
 `IB::Straddle` simplifies the construction of the most common Combo
