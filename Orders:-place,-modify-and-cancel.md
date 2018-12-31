@@ -27,7 +27,7 @@ The response is stored in `Connection.received`
 ## Gateway
 The gateway application handles orders at the account-level. 
 
-Order-Objects can establish a link to a contract, thus only one argument is needed to initiate the process
+Order-Objects can establish a link to a contract, thus only one argument is needed to initiate the process. 
 
 _(after executing bin/gateway.rb )_
 ```ruby
@@ -36,7 +36,8 @@ _(after executing bin/gateway.rb )_
 > G.active_accounts[1].preview order: the_order  => {:init_margin=>0.9383838e5, :maint_margin=>0.8545908e5, :equity_with_loan=>0.98950817e6, :commission=>0.1e1, :commission_currency=>"USD", :warning=>""} 
 > G.active_accounts[1].place order: the_order    => {local_id}
 ```
-If necessary, the method verifies the contract and adjusts the price to the `min_tick` requirements of the contract.
+If specified as part of an Order, in the order-process `IB::Contracts` are transmitted without any modification . If specified separately, the `IB::Contract` is proper verified and the price is adjusted to the `min_tick` requirements. The verified `IB::Contract` is stored in `Order.contract` and is thus available for a later inspection.
+
 The response is stored in `Account.orders`
 ```ruby
 > G.active_accounts[1].orders.to_human
