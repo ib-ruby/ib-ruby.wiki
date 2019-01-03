@@ -81,7 +81,7 @@ m.calendar.combo_legs == calendar.combo_legs
 #### Rolling of Futures
 In __fabricate-Mode__ the Calendar-Spread can be used to roll Futures:
 ```ruby
-> calendar =  IB::Calendar.fabricate IB::Symbols::Futures.zn, back: '3m'
+> calendar =  IB::Calendar.fabricate IB::Symbols::Futures.zn, '3m'
 > calendar.to_human 
 		"<Calendar ZN none(0.0)[-1 :Dec 2018 |+|1 :Mar 2019  >" 
 # or
