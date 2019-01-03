@@ -15,7 +15,7 @@
   * [Conditions](Conditions)
 * Contracts
   * [Expiry & LastTradingDay](Contracts%3A-Using-Expiry-%26-LastTradingDay)
-  * [Create & Verify](Contracts%3A-Creating-and-Verifying)
+  * [Create & Verify](Contracts%3A-Create,-Verify-and-Store)
   * [Spread Prototypes, Strangle & Co](Strangles,-Straddles-%26-Co)
 * Case Studies
   * [Financial Advisor](Message%3A-ReceiveFA)
