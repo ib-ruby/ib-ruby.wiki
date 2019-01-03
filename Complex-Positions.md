@@ -41,7 +41,7 @@ This Asset is then placed, modified, reversed and finally closed.
 
 ```ruby
 > user =  G.active_account.first
-> asset =  IB::Calendar.fabricate( IB::Symbols::Futures.zn, '3m') (see [Spread-Prototype](Strangles,-Straddles-%26-Co))
+> asset =  IB::Calendar.fabricate( IB::Symbols::Futures.zn, '3m') # (see --> Spread Prototypes)
 > order =  Limit.order( size: 2, price: -0.2, action: :sell)
 >  # Start the circle
 >  ## Create
