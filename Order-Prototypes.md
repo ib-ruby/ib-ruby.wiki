@@ -45,7 +45,7 @@ The `:size` attribute is primarily  an alias for `:total_quantity`.
 However, as in real live, size an be a negative number. If the `size`-attribute is specified _without_ noticing any `:action`, the sign is interpreted as intention for the `:action`, ie.
 ```ruby
 > Limit.order( price: 34, size:  5) ==>  IB:.Order attributes: action: :buy, total_quantity: 5, limit_price: 34
-> Limit_order( price: 24, size: -5) ==> IB:.Order attributes: action: :sell, total_quantity: 5, limit_price: 34
+> Limit.order( price: 24, size: -5) ==> IB:.Order attributes: action: :sell, total_quantity: 5, limit_price: 34
 ```
 
 ## Additional Arguments
