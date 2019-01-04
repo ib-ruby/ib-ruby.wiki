@@ -39,6 +39,14 @@ Order-Prototypes provide a `summary` class-method
 	your limit price, but it does not guarantee a fill. 
 	It appears in the orderbook.
 ```
+## Special treatment of :size 
+The `:size` attribute is primarily  an alias for `:total_quantity`.
+
+However, as in real live, size an be a negative number. If the `size`-attribute is specified _without_ noticing any `:action`, the sign is interpreted as intention for the `:action`, ie.
+```ruby
+> Limit.order( price: 34, size:  5) ==>  IB:.Order attributes: action: :buy, total_quantity: 5, limit_price: 34
+> Limit_order( price: 24, size: -5) ==> IB:.Order attributes: action: :sell, total_quantity: 5, limit_price: 34
+```
 
 ## Additional Arguments
 Order-Prototypes are just a wrapper for  `IB::Order.new`. Other arguments(properties) can specified as usual
