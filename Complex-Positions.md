@@ -1,6 +1,6 @@
 The Gateway Application organizes Complex Definitions  in [Watchlists](Watchlists). 
 
-After placing an order, the complex position is maintained in `Account.focuses`
+After placing an order, a complex position is maintained in `Account.focuses`
 ```ruby
 > u = G.active_accounts.first
 > hsi =  Straddle.build from: Symbols::Index.hsi, strike: 26000, expiry: 20190227
