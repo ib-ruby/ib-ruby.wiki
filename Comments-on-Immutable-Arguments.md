@@ -34,7 +34,7 @@ The following code fails
 ```
 Any order carries the same `total_quantity` value, as its value is set based on the first calculation.
 
-__Its imperative to create an new Order-Object on each iteration which is used in `place`.__
+__Its imperative to create a new Order-Object on each iteration, which is used in `place`.__
 
 If no conditions or algo's are used, its simply
 ```ruby
