@@ -2,6 +2,7 @@
 * [Console](Console)
 * [Gateway](Gateway)
 * [Watchlists](Watchlists)
+* [Immutable Objects](Comments-on-Immutable-Arguments)
 * [Flex Queries](Flex-Queries)
 * Messages
   * [Correct Arguments](Messages%3A-Correct-Arguments)
