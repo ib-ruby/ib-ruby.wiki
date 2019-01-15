@@ -1,6 +1,37 @@
 __`IB::Gateway`__ stores requested data in an in-line database.
 Upon initialization, it detects active accounts and stores them in a thread safe array. 
 
+## Active Accounts
+
+Anything is build around User-Accounts. 
+
+These are provided through
+``` ruby
+> G.active_accounts
+```
+`Active Accounts` are `connected`. Thus 
+``` ruby
+> G.active_accounts.each &:disconnect! 
+> #or
+> G.active_accounts.each{|a| a.update_attribute :connected, false } 
+```
+inhibits User-Accounts from processing by the __`IB::Gateway`__.
+## Workflow
+
+The Gateway aims to provide an intuitive interface for placement and managing Orders. 
+
+``` ruby
+> the_contract =  IB::Symbols::Stocks.msft  # Microsoft
+> the_order    =  Limit.order size: 100, price: the_contract.market_price - 1 
+> the_account  =  G.active_accounts.first
+```
+The general procedure for order-tasks:
+``` ruby
+> the_account.{ preview | place | modify | reverse | close } order: the_order, contract: the_contract
+```
+*`Notice:`*  The order-object is updated in the process. It's OK to use the same order-object for each step. Then the history is kept in `OrderState`-Objects. But *never* use the same order object for different users. 
+
+
 ## Access within a Script
 Just require `ib-gateway` instead of `ib-ruby`.
 
