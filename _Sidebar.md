@@ -1,6 +1,7 @@
 * [Setup Ruby and Install the Program](Setup-Ruby-and-Install-the-Program)
 * [Console](Console)
 * [Gateway](Gateway)
+   * [Connect to TWS](Connection-to-the-TWS)
 * [Watchlists](Watchlists)
 * [Immutable Objects](Comments-on-Immutable-Arguments)
 * [Flex Queries](Flex-Queries)
@@ -24,5 +25,5 @@
   * [Marketdata](Request-Marketdata)
   * [Market Price](Case-Study%3A-Get-Market-Price)
   * [ATM, ITM & OTM Options](ATM%2C--ITM--%26---OTM--Options)
-  * [Connect to TWS](Connection-to-the-TWS)
+  
   
