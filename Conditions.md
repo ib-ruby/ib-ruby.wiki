@@ -37,7 +37,7 @@ An Example: A Limitorder, which is active for 6 Days and is triggered, if the ma
 ```
 `Price-`, `Volume-`, `PercentChange-` and `Execution-Conditions` require a link to a `IB::Contract`.
 
-An Order, which shell be activated if any Order placed for Siemens-Shares is executed, but only if GE-Shares trade above 10$:
+An Order, which shall be activated if any Order placed for Siemens-Shares is executed, but only if GE-Shares trade above 10$:
 ```ruby
 > l = Limit.order price: 120, size: 1, action: :sell, 
       conditions: [ IB::PriceCondition.fabricate( IB::Stock.new( symbol: 'GE'), ">=" , 10 ),
