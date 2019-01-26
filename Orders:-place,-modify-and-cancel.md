@@ -25,26 +25,46 @@ The response is stored in `Connection.received`
 
 (`C.received[:OpenOrder]`, `C.received[OrderStatus]`, `C.received[:Alert]` in `./console.rb`.)
 ## Gateway
-The gateway application handles orders at the account-level. 
+__`IB::Gateway`__ handles orders at the account-level. 
 
-Order-Objects can establish a link to a contract, thus only one argument is needed to initiate the process. 
+Order-Objects can establish a link to a contract, thus only one argument is needed to initiate the process.
+### Preview and Place
+> IB::Account.preview contract: {an IB::Contract} , order: { a IB::Order } 
+>> returns a forcast for the action
+
+> IB::Account.place contract: {an IB::Contract} , order: { a IB::Order } 
+>> places the order and returns the `local_id'   
 
 _(after executing bin/gateway.rb )_
 ```ruby
 > the_order =  Limit.order action: :buy, size: 100, price: 45, 
                            contract: IB::Symbols::Stocks.wfc
-> G.active_accounts[1].preview order: the_order  => {:init_margin=>0.9383838e5, :maint_margin=>0.8545908e5, :equity_with_loan=>0.98950817e6, :commission=>0.1e1, :commission_currency=>"USD", :warning=>""} 
+> G.active_accounts[1].preview order: the_order  => {:init_margin=>0.9383838e5,
+                                                     :maint_margin=>0.8545908e5, 
+                                                     :equity_with_loan=>0.98950817e6, 
+                                                     :commission=>0.1e1,    
+                                                     :commission_currency=>"USD", :warning=>""} 
 > G.active_accounts[1].place order: the_order    => {local_id}
 ```
 If specified as part of an Order, in the order-process `IB::Contracts` are transmitted without any modification . If specified separately, the `IB::Contract` is proper verified and the price is adjusted to the `min_tick` requirements. The verified `IB::Contract` is stored in `Order.contract` and is thus available for a later inspection.
 
-The response is stored in `Account.orders`
+#### Locate Order 
+After placing the Order, TWS adds `OrderState`-Records to the `IB::Order`-object. This is stored in `Account.orders` and can easily accessed via `Account.locate_order`.
+> IB::Account.locate_order local_id:, perm_id:, con_id:, status: /ubmitted/ 
+>> Gets the first order matching the criteria  
 ```ruby
 > G.active_accounts[1].orders.to_human
  => ["<Order: LMT GTC buy 100 45.0 New #1/ from 3000/DU167349>",
      "<Order: LMT GTC buy 100.0 45.0 Submitted #1/693213230 from 3000/DU167349>"]
+> G.active_accounts[1].locate_order( local_id: {local_id} ) &.limit_price
+ => 0.45e2
+> G.active_accounts[1].locate_order( con_id: {contract.con_id} ) &.limit_price
+ => 0.45e2
+
 ```
-To modify the order, just change the desired attributes.  `the_order#local_id` is updated through `Account#place_order`. When transmitting the changed order, TWS assigns it to the previously placed order.
+### Modify
+`Account.place` updates the `local_id`attribute of the transmitted `IB::Order`-object. 
+To modify the order, just change the desired attributes call `Account.modify'
 ```ruby
 > the_order.total_quantity = 600
  => 600 
@@ -54,7 +74,7 @@ To modify the order, just change the desired attributes.  `the_order#local_id` i
  => ["<Order: LMT GTC buy 600 45.0 New #1/ from 3000/DU167349>", 
      "<Order: LMT GTC buy 600.0 45.0 Submitted #1/693213230 from 3000/DU167349>"] 
 ```
-## Impossible Modification
+#### Impossible Modification
 If the TWS cannot process the desired modification, an `:Alert`-Message is fired
 
 ___Notice:___ According to the [Interactive Brokers Documentation](https://interactivebrokers.github.io/tws-api/modifying_orders.html), "_it is not generally recommended to try to change order fields aside from order price, size, and tif (for DAY -> IOC modifications). To change other parameters, it might be preferable to instead cancel the open order, and create a new one._"
@@ -73,8 +93,8 @@ TWS Error 105: Order being modified does not match original order
 ```
 The `Account.orders`-Array is updated, the last status (Rejected) is noticed, as the still active Order (buy).
 
-## Canceling Orders
-To Cancel an order, its sufficient to transmit a `:CancelOrder`-Message with  `Order.local_id` as parameter.
+### Canceling Orders
+It is sufficient to transmit a `:CancelOrder`-Message with  `Order.local_id` as parameter.
 TWS responses with an `OrderStatus` and an `:Alert`-Message 
 
 The Gateway-Application updates the `Account.orders`-Array accordingly
@@ -90,7 +110,7 @@ The Gateway-Application updates the `Account.orders`-Array accordingly
 ```
 Now the order-record informs about the successfully canceled order.
 
-## The OrderState-History
+#### The OrderState-History
 The Gateway Application does some bookkeeping of `:OrderState`-Messages. 
 
 _**note:** for details look into lib/ib/orderhandling.rb --> IB::Alert#AddOrderstateAlert_
