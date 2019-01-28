@@ -47,3 +47,17 @@ For example _place a limit order 5 % below the actual value_:
 			                      account: "Uxxxx"
                  end
 ```
+
+#### Gateway solution
+
+Much of the functionality of `place_the_order` is already implemented in __`IB::Gateway`__.
+
+The same result is obtained simply by 
+
+``` ruby
+> user = G.active_accounts.first
+> contract = IB::Stock.new( symbol: 'TAP')
+> adjusted_price = ->( price ){ price - (price * 0.05 ) }
+> order = IB::Limit.order( size: 233, price: adjusted_price[ contract.market_price ])
+``` 
+
