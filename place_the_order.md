@@ -59,5 +59,6 @@ The same result is obtained simply by
 > contract = IB::Stock.new( symbol: 'TAP')
 > adjusted_price = ->( price ){ price - (price * 0.05 ) }
 > order = IB::Limit.order( size: 233, price: adjusted_price[ contract.market_price ])
+> user.place order: order, contract: contract
 ``` 
 
