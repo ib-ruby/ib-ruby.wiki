@@ -9,7 +9,7 @@ This method is based on an active @received-hash
 def place_the_order( contract: IB::Symbols::Stocks.wfc)  
             # First, get the current connection
 		ib =  IB::Connection.current
-		raise 'Unable to place order, no connection' unless ib && ib.connected?
+		raise 'Unable to place order, no connection' unless ib &.connected?
             # Ask the TWS for the last available price for the asset, 
             # Optional: switch to delayed data, if no market-data subscription is booked;
             # Unsubscribe from the Marketdata-Feed after successfully received the data
