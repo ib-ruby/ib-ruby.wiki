@@ -47,7 +47,7 @@ _(after executing bin/gateway.rb )_
 > G.active_accounts[1].place order: the_order   
  => 123   # local_id
 ```
-If specified as part of an Order, in the order-process `IB::Contracts` are transmitted without any modification . If specified separately, the `IB::Contract` is proper verified and the price is adjusted to the `min_tick` requirements. The verified `IB::Contract` is stored in `Order.contract` and is thus available for a later inspection.
+If specified as part of an Order (as in the upper example), `IB::Contracts` are transmitted without any modification . If specified separately, the `IB::Contract` is proper verified and the price is adjusted to the `min_tick` requirements. The transmitted `IB::Contract` is kept in `Order.contract` and thus available for a later inspection.
 
 #### Locate Order 
 After placing the Order, TWS adds `OrderState`-Records to the `IB::Order`-object. This is stored in `Account.orders` and can easily accessed via `Account.locate_order`.
