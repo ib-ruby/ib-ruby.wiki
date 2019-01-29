@@ -23,8 +23,6 @@ Plain vanilla __`IB-Ruby`__ provides handy `Connection#place_order` and `Connect
 ```
 The response is stored in `Connection.received` 
 
-(`C.received[:OpenOrder]`, `C.received[OrderStatus]`, `C.received[:Alert]` in `./console.rb`.)
-
 The wiki page [place_the_order](place_the_order) covers this topic in detail
 
 ## Gateway
