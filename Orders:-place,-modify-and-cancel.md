@@ -65,7 +65,7 @@ After placing the Order, TWS adds `OrderState`-Records to the `IB::Order`-object
 ```
 ### Modify
 `Account.place` updates the `local_id`attribute of the transmitted `IB::Order`-object. 
-To modify the order, just change the desired attributes call `Account.modify'
+To modify the order, just change the desired attributes and call `Account.modify'
 ```ruby
 > the_order.total_quantity = 600
  => 600 
@@ -126,7 +126,7 @@ puts G.active_accounts[1].orders.order_states.to_human.join("\n")
 <OrderState: Cancelled #1/693213230 from 3000 filled 0.0/600.0 at 0.0/0.0 why_held >
 ```
 The `Account.orders`-Array is fragile. Once an order is executed or canceled, its contents are outdated. 
-`Gateway#update_orders` synchonizes the `Account.orders`-array
+`Gateway#update_orders` synchronizes the `Account.orders`-array
 ```ruby
 > G.update_orders
 > Got message 53 (IB::Messages::Incoming::OpenOrderEnd)
