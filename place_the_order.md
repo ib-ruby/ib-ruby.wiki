@@ -1,9 +1,13 @@
 A comprehensive approach to systematically place an order.
 
 Sometimes its necessary to place an order in some relation to the market-price. 
+
+### Plain Vanilla solution
+The first solution is based on the exchange of messages only. To execute, start the application with 
+an active `received`-hash.
+
 `place_the_order` is a helper-method, that eases the process of requesting the market-data-feed, obtaining some values and canceling the feed accordingly.
 
-This method is based on an active @received-hash
 ```ruby
 #
 def place_the_order( contract: IB::Symbols::Stocks.wfc)  
@@ -52,7 +56,7 @@ For example _place a limit order 5 % below the actual value_:
 
 Much of the functionality of `place_the_order` is already implemented in __`IB::Gateway`__.
 
-The same result is obtained simply by 
+The same result is obtained by 
 
 ``` ruby
 > user = G.active_accounts.first
