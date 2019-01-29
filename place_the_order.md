@@ -56,9 +56,10 @@ The same result is obtained simply by
 
 ``` ruby
 > user = G.active_accounts.first
-> contract = IB::Stock.new( symbol: 'TAP')
+> contract = IB::Stock.new symbol: 'TAP'
 > adjusted_price = ->( price ){ price - (price * 0.05 ) }
-> order = IB::Limit.order( size: 233, price: adjusted_price[ contract.market_price ])
-> user.place order: order, contract: contract
+> order = IB::Limit.order size: 233, price: adjusted_price[ contract.market_price ]
+> local_id = user.place order: order, contract: contract
+> accepted_order = user.locate_order local_id: local_id
 ``` 
 
