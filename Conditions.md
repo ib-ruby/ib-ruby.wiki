@@ -1,7 +1,7 @@
 Advanced Order Conditions are are quite helpful protecting from costly mistakes.
 Unfortunaltely, the implementation thought the API is rather complicate ( see [Official Documentation](https://interactivebrokers.github.io/tws-api/order_conditions.html))
 
-__`IB-Ruby`__ supports basic conditional ordering. Any conditions are associative, i.e. logically »and« linked. Manual overwrite is possible (just set `condition.conjunction_connection` to `:or`).
+__`IB-Ruby`__ supports basic conditional ordering. Any conditions are associative, i.e. logically »and« linked. Manual overwrite is possible by setting `condition.conjunction_connection` to `:or`).
 
 __Two Order-Options__ specify conditional orders globally:
 ```
