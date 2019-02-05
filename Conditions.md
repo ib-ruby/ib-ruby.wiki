@@ -37,7 +37,7 @@ An Example: A Limitorder, which is active for 6 Days and is triggered, if the ma
 ```
 `Price-`, `Volume-`, `PercentChange-` and `Execution-Conditions` require a link to a `IB::Contract`.
 
-An Order, which shall be activated if any Order placed for Siemens-Shares is executed, but only if GE-Shares trade above 10$:
+An Order to buy an US-Treasuries-Future shall be activated if any Order placed for Siemens-Shares is executed, but only if GE-Shares trade above 10$:
 ```ruby
 > l = Limit.order price: 120, size: 1, action: :sell, 
       conditions: [ IB::PriceCondition.fabricate( IB::Stock.new( symbol: 'GE'), ">=" , 10 ),
@@ -45,4 +45,3 @@ An Order, which shall be activated if any Order placed for Siemens-Shares is exe
 > G.active_accounts.first.preview order: l, contract: Symbols::Futures::zn
  => {:init_margin=>0.4884629e5, :maint_margin=>0.4327962e5, :equity_with_loan=>0.92907e6, :commission=>0.162e1, :commission_currency=>"USD", :warning=>""} 
 ```
-*notice:* If an `IB::Contract` is required, `con_id` and `primary_exchange` are transmitted. 
