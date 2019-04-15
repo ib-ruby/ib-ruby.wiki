@@ -20,6 +20,7 @@
   * [Expiry & LastTradingDay](Contracts%3A-Using-Expiry-%26-LastTradingDay)
   * [Create & Verify](Contracts%3A-Create,-Verify-and-Store)
   * [Spread Prototypes, Strangle & Co](Strangles,-Straddles-%26-Co)
+  * [Historical Data](Historical-Data)
 * Case Studies
   * [Financial Advisor](Message%3A-ReceiveFA)
   * [Marketdata](Request-Marketdata)
