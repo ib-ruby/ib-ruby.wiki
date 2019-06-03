@@ -4,9 +4,9 @@ The GUI-Version of the TWS organizes symbols in different pages (Watchlists).
 
 By default, Watchlists reside in the `symbols`-directory of `ib-ruby`. This can be changed anytime through
 ```
-> IB:Symbols.set_origin '.'  # (a valid path, either relative or absolute)
+> IB::Symbols.set_origin '.'  # (a valid path, either relative or absolute)
  => #<Pathname:.> 
-> Symbols.set_origin( ".").realpath
+> IB::Symbols.set_origin( ".").realpath
  => #<Pathname:/home/ubuntu/workspace/ib-ruby/bin>
 ```
 
