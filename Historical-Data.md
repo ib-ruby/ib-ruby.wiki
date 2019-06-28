@@ -1,4 +1,4 @@
-Would it be nice to fetch EOD data of any contratct just by typing `contract.eod( :duration =>  '10 d') ?
+Would it be nice to fetch EOD data of any contratct just by typing `contract.eod( duration: '10 d') ?
 
 This feature is included in the `Gateway` extension.
 
