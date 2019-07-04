@@ -20,7 +20,7 @@ As for [Order-Prototypes](Order-Prototypes) `Spread-Prototypes` are provided to 
 ``` 
 
 ## Straddle
-`IB::Straddle` simplifies the construction of the most common Combo
+`IB::Straddle` simplifies the construction of this Combo
 
 ```ruby
  > spx= IB::Straddle.fabricate IB::Option.new( symbol: 'SPX', exchange: 'CBOE', strike: 2400, expiry: 201903, trading_class: 'SPX', right: :put)
@@ -54,10 +54,9 @@ the_strangle = IB::Strangle.build from: IB::Symbols::Index.stoxx, c: 3000, p: 32
 the_strangle.to_human
  => "<Strangle Estx50(3200.0,3000.0)[Mar 2019]>
 ```
-It does not matter, if a regular or an inverse Strangle should be build. 
 
 ## Calendar
-As Straddles, Calandar-Spreads are build either form a Sample or »in situ« using Underlying, strike, front + back-month. To Buy an Calandar-Spread means: **The front month is sold!**
+As for straddles, Calendar-Spreads are build either form a sample or »in situ« using underlying, strike, front- + back-month. To buy a Calendar-Spread means: **The front month is sold!**
 
 ```ruby
 calendar = IB::Calendar.build from: IB::Symbols::Index.stoxx, strike: 3000, 
@@ -69,7 +68,7 @@ calendar.to_human
 ```
 builds a put Calendar-Spread, selling the front-month and buying the back-month. 
 
-Alternatively the Spread can be defined relative to a master-option:
+Alternatively the Spread may be defined relative to a master-option:
 ```ruby
 master = calendar.legs.first   # front-option
 m_calendar = IB::Calendar.fabricate master, back: 201903
@@ -79,7 +78,7 @@ m.calendar.combo_legs == calendar.combo_legs
  => true
 ```
 #### Rolling of Futures
-In __fabricate-Mode__ the Calendar-Spread can be used to roll Futures:
+In __Fabricate-Mode__ the Calendar-Spread can be used to roll Futures:
 ```ruby
 > calendar =  IB::Calendar.fabricate IB::Symbols::Futures.zn, '3m'
 > calendar.to_human 
@@ -95,7 +94,7 @@ In __fabricate-Mode__ the Calendar-Spread can be used to roll Futures:
 
 
 ## Vertical
-Verticals are defined as straightforward
+Verticals are defined straightforward
 ```ruby
 # using build
 the_v = IB::Vertical.build from: IB::Symbols::Index.stoxx, buy: 3200, sell: 3000 
